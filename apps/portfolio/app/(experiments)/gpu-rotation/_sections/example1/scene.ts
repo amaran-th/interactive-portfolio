@@ -69,7 +69,13 @@ export function generateScene(seed = 7): Scene {
   const end = SCENE_HALF;
 
   // 강(물) — 대각선 띠
-  blocks.push({ x: -SCENE_HALF, y: 120, w: SCENE_HALF * 2, h: 70, color: WATER });
+  blocks.push({
+    x: -SCENE_HALF,
+    y: 120,
+    w: SCENE_HALF * 2,
+    h: 70,
+    color: WATER,
+  });
 
   // 격자 블록: 도로 사이를 채우는 건물/공원
   for (let gx = start; gx < end; gx += GRID) {
@@ -113,7 +119,14 @@ export function generateScene(seed = 7): Scene {
 
   // 대각선 간선도로
   const AVENUE: RGBA = [0.62, 0.55, 0.4, 1];
-  roads.push({ x1: -SCENE_HALF, y1: -SCENE_HALF, x2: SCENE_HALF, y2: SCENE_HALF, width: 8, color: AVENUE });
+  roads.push({
+    x1: -SCENE_HALF,
+    y1: -SCENE_HALF,
+    x2: SCENE_HALF,
+    y2: SCENE_HALF,
+    width: 8,
+    color: AVENUE,
+  });
 
   // POI 마커 + 라벨 (중앙 영역에 배치 → 회전해도 화면에 보임)
   const MARKER_DEFS: Omit<Marker, "color">[] = [

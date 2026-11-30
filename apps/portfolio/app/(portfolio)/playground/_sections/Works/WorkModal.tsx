@@ -1,6 +1,12 @@
 "use client";
 
-import { CalendarRange, ExternalLink, Monitor, Smartphone, Star } from "lucide-react";
+import {
+  CalendarRange,
+  ExternalLink,
+  Monitor,
+  Smartphone,
+  Star,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { WorkItem } from "./Work";
@@ -8,7 +14,8 @@ import { WorkItem } from "./Work";
 const WORK_MODAL_THEME = "from-[#2a2c32] via-[#3a3d45] to-[#575b66]";
 
 const SERVICES_ORIGIN =
-  process.env.NEXT_PUBLIC_SERVICES_ORIGIN ?? "https://amaranth-project.vercel.app";
+  process.env.NEXT_PUBLIC_SERVICES_ORIGIN ??
+  "https://amaranth-project.vercel.app";
 
 interface WorkModalProps {
   works: WorkItem[];
@@ -78,7 +85,6 @@ export default function WorkModal({
             <div className="flex gap-1 items-center">
               <button
                 onClick={() => onNavigate(selectedIndex - 1)}
-                disabled={selectedIndex === 0}
                 className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 text-white/70 hover:text-white disabled:opacity-20 disabled:cursor-not-allowed transition-all text-lg leading-none"
               >
                 ‹
@@ -98,7 +104,6 @@ export default function WorkModal({
               ))}
               <button
                 onClick={() => onNavigate(selectedIndex + 1)}
-                disabled={selectedIndex === works.length - 1}
                 className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 text-white/70 hover:text-white disabled:opacity-20 disabled:cursor-not-allowed transition-all text-lg leading-none"
               >
                 ›

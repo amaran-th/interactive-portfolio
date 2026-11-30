@@ -129,7 +129,12 @@ export class VectorRenderer {
     return buf;
   }
 
-  private attrib(prog: WebGLProgram, name: string, buf: WebGLBuffer, size: number) {
+  private attrib(
+    prog: WebGLProgram,
+    name: string,
+    buf: WebGLBuffer,
+    size: number,
+  ) {
     const gl = this.gl;
     const loc = gl.getAttribLocation(prog, name);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -151,14 +156,34 @@ export class VectorRenderer {
     // 마커 VAO
     this.vaoMarker = gl.createVertexArray();
     gl.bindVertexArray(this.vaoMarker);
-    this.attrib(this.markerProg, "a_pos", this.makeBuffer(geom.markerPositions), 2);
-    this.attrib(this.markerProg, "a_color", this.makeBuffer(geom.markerColors), 4);
+    this.attrib(
+      this.markerProg,
+      "a_pos",
+      this.makeBuffer(geom.markerPositions),
+      2,
+    );
+    this.attrib(
+      this.markerProg,
+      "a_color",
+      this.makeBuffer(geom.markerColors),
+      4,
+    );
 
     // 라벨 VAO
     this.vaoLabel = gl.createVertexArray();
     gl.bindVertexArray(this.vaoLabel);
-    this.attrib(this.labelProg, "a_marker", this.makeBuffer(geom.labelPositions), 2);
-    this.attrib(this.labelProg, "a_corner", this.makeBuffer(geom.labelCorners), 2);
+    this.attrib(
+      this.labelProg,
+      "a_marker",
+      this.makeBuffer(geom.labelPositions),
+      2,
+    );
+    this.attrib(
+      this.labelProg,
+      "a_corner",
+      this.makeBuffer(geom.labelCorners),
+      2,
+    );
     this.attrib(this.labelProg, "a_uv", this.makeBuffer(geom.labelUVs), 2);
     gl.bindVertexArray(null);
 
@@ -166,7 +191,14 @@ export class VectorRenderer {
     this.tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, geom.labelCanvas);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      geom.labelCanvas,
+    );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -211,9 +243,16 @@ export class VectorRenderer {
 
     // 마커
     gl.useProgram(this.markerProg);
-    gl.uniformMatrix2fv(gl.getUniformLocation(this.markerProg, "u_m"), false, m);
+    gl.uniformMatrix2fv(
+      gl.getUniformLocation(this.markerProg, "u_m"),
+      false,
+      m,
+    );
     gl.uniform2fv(gl.getUniformLocation(this.markerProg, "u_half"), half);
-    gl.uniform1f(gl.getUniformLocation(this.markerProg, "u_size"), 16 * this.dpr);
+    gl.uniform1f(
+      gl.getUniformLocation(this.markerProg, "u_size"),
+      16 * this.dpr,
+    );
     gl.bindVertexArray(this.vaoMarker);
     gl.drawArrays(gl.POINTS, 0, this.geom.markerCount);
 

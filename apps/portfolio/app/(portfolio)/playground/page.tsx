@@ -4,7 +4,7 @@ import Works from "./_sections/Works";
 
 export const metadata = {
   title: "Playground",
-  description: "인터랙션 아이디어 모음",
+  description: "아이디어 공장",
 };
 
 export default function PlaygroundPage() {

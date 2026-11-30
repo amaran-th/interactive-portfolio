@@ -12,7 +12,12 @@ export type Baked = {
 };
 
 // sideLogical: 베이크 비트맵 한 변(회전해도 빈 곳이 없도록 뷰포트 대각선보다 크게)
-export function bakeScene(scene: Scene, dpr: number, sideLogical: number, scale: number): Baked {
+export function bakeScene(
+  scene: Scene,
+  dpr: number,
+  sideLogical: number,
+  scale: number,
+): Baked {
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(sideLogical * dpr);
   canvas.height = Math.round(sideLogical * dpr);
@@ -102,7 +107,14 @@ function rgba(c: [number, number, number, number]) {
   return `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${c[3]})`;
 }
 
-function pill(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+function pill(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.arcTo(x + w, y, x + w, y + h, r);

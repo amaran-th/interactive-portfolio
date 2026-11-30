@@ -19,7 +19,11 @@ export default function RotationLab() {
   const [headingDeg, setHeadingDeg] = useState(0); // 표시용
   const [forceRaster, setForceRaster] = useState(false);
   const [glSupported, setGlSupported] = useState(true);
-  const [stats, setStats] = useState<Stats>({ fps: 0, rasterMs: 0, vectorMs: 0 });
+  const [stats, setStats] = useState<Stats>({
+    fps: 0,
+    rasterMs: 0,
+    vectorMs: 0,
+  });
 
   // 루프에서 읽을 최신 상태 미러
   const spinningRef = useRef(spinning);
@@ -94,7 +98,8 @@ export default function RotationLab() {
       last = now;
 
       if (spinningRef.current) {
-        headingRadRef.current = (headingRadRef.current + dt * 0.5) % (Math.PI * 2);
+        headingRadRef.current =
+          (headingRadRef.current + dt * 0.5) % (Math.PI * 2);
       } else {
         headingRadRef.current = manualRadRef.current;
       }
@@ -262,7 +267,10 @@ function Panel({
         </div>
       </div>
 
-      <div ref={wrapRef} className="relative aspect-square rounded-lg overflow-hidden bg-gray-950">
+      <div
+        ref={wrapRef}
+        className="relative aspect-square rounded-lg overflow-hidden bg-gray-950"
+      >
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
         {badge && (
           <div className="absolute top-2 left-2 px-2 py-1 rounded bg-orange-500/90 text-[10px] font-semibold text-white tracking-wide">

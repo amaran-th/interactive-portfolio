@@ -13,19 +13,29 @@ type GpuInfo = {
   isSoftware: boolean;
 };
 
-const SOFTWARE_HINTS = ["swiftshader", "llvmpipe", "software", "microsoft basic"];
+const SOFTWARE_HINTS = [
+  "swiftshader",
+  "llvmpipe",
+  "software",
+  "microsoft basic",
+];
 
 function readGpuInfo(): GpuInfo | null {
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2");
   if (!gl) {
-    const gl1 = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    const gl1 =
+      canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
     if (!gl1) return null;
     return softwareUnknown(false);
   }
   const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-  const vendor = dbg ? String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL)) : "(masked)";
-  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "(masked)";
+  const vendor = dbg
+    ? String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL))
+    : "(masked)";
+  const renderer = dbg
+    ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))
+    : "(masked)";
   const maxVp = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;
   const info: GpuInfo = {
     webgl2: true,
@@ -76,13 +86,15 @@ export default function EnvLab() {
         <div>
           <h2 className="text-sm font-semibold text-white">이 환경의 GPU</h2>
           <p className="text-xs text-white/40 mt-0.5">
-            브라우저가 WebGL에 실제로 어떤 렌더러를 쓰는지 (WEBGL_debug_renderer_info)
+            브라우저가 WebGL에 실제로 어떤 렌더러를 쓰는지
+            (WEBGL_debug_renderer_info)
           </p>
         </div>
 
         {noGl && (
           <div className="rounded-lg border border-orange-400/30 bg-orange-400/10 px-4 py-3 text-xs text-orange-200/80">
-            WebGL을 전혀 사용할 수 없는 환경입니다. 벡터 지도는 불가능하고 래스터만 가능합니다.
+            WebGL을 전혀 사용할 수 없는 환경입니다. 벡터 지도는 불가능하고
+            래스터만 가능합니다.
           </div>
         )}
 
@@ -94,7 +106,11 @@ export default function EnvLab() {
               <Row label="Renderer" value={info.renderer} mono />
               <Row label="GL Version" value={info.glVersion} mono />
               <Row label="GLSL" value={info.glslVersion} mono />
-              <Row label="Max Texture" value={info.maxTexture ? `${info.maxTexture}px` : "—"} mono />
+              <Row
+                label="Max Texture"
+                value={info.maxTexture ? `${info.maxTexture}px` : "—"}
+                mono
+              />
               <Row label="Max Viewport" value={info.maxViewport} mono />
             </div>
 
@@ -107,15 +123,17 @@ export default function EnvLab() {
             >
               {info.isSoftware ? (
                 <>
-                  <strong>소프트웨어 렌더러 감지</strong> — GPU 가속이 아니라 CPU
-                  소프트웨어(SwiftShader 등)로 그리고 있습니다. 구글맵은 이 경우 성능을
-                  위해 래스터로 폴백할 수 있고, 그러면 회전(heading)이 사라집니다.
+                  <strong>소프트웨어 렌더러 감지</strong> — GPU 가속이 아니라
+                  CPU 소프트웨어(SwiftShader 등)로 그리고 있습니다. 구글맵은 이
+                  경우 성능을 위해 래스터로 폴백할 수 있고, 그러면
+                  회전(heading)이 사라집니다.
                 </>
               ) : (
                 <>
-                  <strong>하드웨어 GPU 가속 활성</strong> — 벡터(WebGL) 지도의 회전·틸트가
-                  매끄럽게 동작하는 환경입니다. Chrome에서 GPU가 블록리스트에 오르거나
-                  하드웨어 가속을 끄면 위 Renderer가 SwiftShader로 바뀝니다.
+                  <strong>하드웨어 GPU 가속 활성</strong> — 벡터(WebGL) 지도의
+                  회전·틸트가 매끄럽게 동작하는 환경입니다. Chrome에서 GPU가
+                  블록리스트에 오르거나 하드웨어 가속을 끄면 위 Renderer가
+                  SwiftShader로 바뀝니다.
                 </>
               )}
             </div>
@@ -129,11 +147,23 @@ export default function EnvLab() {
   );
 }
 
-function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+function Row({
+  label,
+  value,
+  mono,
+}: {
+  label: string;
+  value: string;
+  mono?: boolean;
+}) {
   return (
     <div className="bg-gray-950/40 px-4 py-3 flex flex-col gap-0.5">
-      <span className="text-[10px] uppercase tracking-widest text-white/30">{label}</span>
-      <span className={`text-xs text-white/80 break-words ${mono ? "font-mono" : ""}`}>
+      <span className="text-[10px] uppercase tracking-widest text-white/30">
+        {label}
+      </span>
+      <span
+        className={`text-xs text-white/80 break-words ${mono ? "font-mono" : ""}`}
+      >
         {value}
       </span>
     </div>
@@ -141,7 +171,9 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
 }
 
 function ContextLimitDemo() {
-  const contextsRef = useRef<{ canvas: HTMLCanvasElement; gl: WebGLRenderingContext }[]>([]);
+  const contextsRef = useRef<
+    { canvas: HTMLCanvasElement; gl: WebGLRenderingContext }[]
+  >([]);
   const [created, setCreated] = useState(0);
   const [alive, setAlive] = useState(0);
   const [lost, setLost] = useState(0);
@@ -189,10 +221,13 @@ function ContextLimitDemo() {
   return (
     <section className="bg-white/5 rounded-xl border border-white/10 p-5 flex flex-col gap-4">
       <div>
-        <h2 className="text-sm font-semibold text-white">WebGL 컨텍스트 한도</h2>
+        <h2 className="text-sm font-semibold text-white">
+          WebGL 컨텍스트 한도
+        </h2>
         <p className="text-xs text-white/40 mt-0.5">
-          브라우저는 동시 WebGL 컨텍스트 수를 제한한다(보통 ~16). 초과하면 가장 오래된
-          것부터 강제로 잃는다 — 지도 인스턴스를 여러 개 띄울 때 부딪히는 GPU 자원 제약.
+          브라우저는 동시 WebGL 컨텍스트 수를 제한한다(보통 ~16). 초과하면 가장
+          오래된 것부터 강제로 잃는다 — 지도 인스턴스를 여러 개 띄울 때 부딪히는
+          GPU 자원 제약.
         </p>
       </div>
 
@@ -225,18 +260,30 @@ function ContextLimitDemo() {
 
       <p className="text-xs text-white/30 leading-relaxed">
         created가 한도를 넘어가면 alive가 더 늘지 않고 lost가 증가한다. 콘솔에도
-        &quot;Too many active WebGL contexts&quot; 경고가 찍힌다. 잃은 컨텍스트의 지도는
-        화면이 비거나 렌더링이 멈춘다.
+        &quot;Too many active WebGL contexts&quot; 경고가 찍힌다. 잃은
+        컨텍스트의 지도는 화면이 비거나 렌더링이 멈춘다.
       </p>
     </section>
   );
 }
 
-function Stat({ label, value, accent }: { label: string; value: number; accent?: string }) {
+function Stat({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: number;
+  accent?: string;
+}) {
   return (
     <div className="bg-gray-950/40 px-4 py-3 flex flex-col gap-1">
-      <span className="text-[10px] uppercase tracking-widest text-white/30">{label}</span>
-      <span className={`text-2xl font-mono font-semibold ${accent ?? "text-white"}`}>
+      <span className="text-[10px] uppercase tracking-widest text-white/30">
+        {label}
+      </span>
+      <span
+        className={`text-2xl font-mono font-semibold ${accent ?? "text-white"}`}
+      >
         {value}
       </span>
     </div>

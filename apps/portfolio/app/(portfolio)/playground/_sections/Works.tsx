@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Work, { WorkItem } from "./Works/Work";
 import WorkModal from "./Works/WorkModal";
-import { works } from "./Works/data";
+import { works as allWorks } from "./Works/data";
+
+const works = allWorks.filter((w) => !w.hidden);
 
 export default function Works() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -23,12 +25,15 @@ export default function Works() {
   };
 
   const navigate = (index: number) => {
-    setSelectedIndex(Math.max(0, Math.min(works.length - 1, index)));
+    setSelectedIndex(((index % works.length) + works.length) % works.length);
   };
 
   return (
     <section>
-      <h2 className="text-xl font-semibold mb-8 text-white/80">Works</h2>
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold text-white/80">Works</h2>
+        <p className="mt-1 text-sm text-gray-500">바이브코딩 프로젝트 모음</p>
+      </div>
       <Work items={works} onItemClick={openModal} />
       {selectedIndex !== null && (
         <WorkModal

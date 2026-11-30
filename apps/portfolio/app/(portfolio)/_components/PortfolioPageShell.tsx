@@ -26,7 +26,9 @@ export default function PortfolioPageShell({
         ) : null}
       </header>
 
-      <main className={`mx-auto max-w-5xl ${contentClassName}`}>{children}</main>
+      <main className={`mx-auto max-w-5xl ${contentClassName}`}>
+        {children}
+      </main>
     </>
   );
 }

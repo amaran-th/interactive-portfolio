@@ -24,3 +24,178 @@
 @utility font-knit-muffler {
   font-family: "SchoolSafeOuting", sans-serif;
 }
+
+/* ───────── 메인 — 맑은 바닷속 ─────────
+ * 짙은 청록 — 수면 가까운 위쪽이 조금 밝고 아래로 갈수록 깊어진다.
+ * 회색 글자는 청록 배경에서 대비가 떨어져 메인 안에서만 밝은 청록빛 회색으로 바꾸고,
+ * 슬라이드(`data-slide-frame`) 안은 PDF와 같게 원래 회색으로 되돌린다.
+ */
+:root {
+  --gray-200-base: var(--color-gray-200);
+  --gray-300-base: var(--color-gray-300);
+  --gray-400-base: var(--color-gray-400);
+  --gray-500-base: var(--color-gray-500);
+  --gray-600-base: var(--color-gray-600);
+  --gray-700-base: var(--color-gray-700);
+  --gray-800-base: var(--color-gray-800);
+  --gray-900-base: var(--color-gray-900);
+  --gray-950-base: var(--color-gray-950);
+}
+
+.ocean {
+  --color-gray-200: #e6f3f3;
+  --color-gray-300: #d3e7e8;
+  --color-gray-400: #c0d9db;
+  --color-gray-500: #a1c1c4;
+  --color-gray-600: #779a9e;
+  --color-gray-700: #4e7479;
+  --color-gray-800: #1f4b52;
+  --color-gray-900: #0c3a42;
+  --color-gray-950: #062a31;
+  background: linear-gradient(
+    180deg,
+    #0c5a63 0,
+    #0a4f58 320px,
+    #08444d 900px,
+    #073a43 1800px,
+    #06323a 3200px,
+    #052b33 5000px,
+    #04252c 100%
+  );
+}
+
+.ocean [data-slide-frame] {
+  --color-gray-200: var(--gray-200-base);
+  --color-gray-300: var(--gray-300-base);
+  --color-gray-400: var(--gray-400-base);
+  --color-gray-500: var(--gray-500-base);
+  --color-gray-600: var(--gray-600-base);
+  --color-gray-700: var(--gray-700-base);
+  --color-gray-800: var(--gray-800-base);
+  --color-gray-900: var(--gray-900-base);
+  --color-gray-950: var(--gray-950-base);
+}
+
+/* 메인 카드 — 짙은 청록 반투명 + 배경 블러. 뒤로 지나가는 빛줄기·기포가 글자를 흐리지 않게 한다 */
+@utility glass {
+  background-color: rgb(3 32 38 / 0.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+}
+
+/* 수면 — 아래에서 올려다본 물결 빛 */
+.ocean-surface {
+  position: absolute;
+  inset: 0 -10% auto;
+  height: 220px;
+  background:
+    radial-gradient(60% 90px at 20% 0, rgb(170 240 235 / 0.16), transparent),
+    radial-gradient(45% 80px at 70% 0, rgb(160 235 230 / 0.12), transparent),
+    linear-gradient(180deg, rgb(150 230 225 / 0.12), transparent);
+  animation: ocean-shimmer 14s ease-in-out infinite alternate;
+}
+
+/* 빛줄기 — 수면에서 비스듬히 내려오는 햇빛 */
+.ocean-ray {
+  position: absolute;
+  top: -40px;
+  transform-origin: 50% 0;
+  transform: rotate(var(--angle, 12deg));
+  background: linear-gradient(
+    180deg,
+    rgb(180 245 238 / 0.12),
+    rgb(160 235 228 / 0.04) 45%,
+    transparent
+  );
+  filter: blur(10px);
+  animation: ocean-sway var(--dur, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+/* 기포 — 화면 아래에서 떠오른다 */
+.ocean-bubble {
+  position: absolute;
+  bottom: -24px;
+  border-radius: 9999px;
+  border: 1px solid rgb(210 245 240 / 0.14);
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgb(240 255 252 / 0.22),
+    rgb(200 240 235 / 0.03) 55%,
+    transparent 70%
+  );
+  filter: blur(0.6px);
+  animation: ocean-rise var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* 부유물 — 깊이감을 주는 작은 입자 */
+.ocean-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(200 240 235 / 0.2);
+  animation: ocean-drift var(--dur, 30s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ocean-shimmer {
+  from {
+    transform: translateX(-3%);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateX(3%);
+    opacity: 1;
+  }
+}
+
+@keyframes ocean-sway {
+  from {
+    transform: rotate(calc(var(--angle, 12deg) - 3deg));
+    opacity: 0.55;
+  }
+  to {
+    transform: rotate(calc(var(--angle, 12deg) + 3deg));
+    opacity: 1;
+  }
+}
+
+@keyframes ocean-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(var(--wobble, 12px), -55vh, 0);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(0, -110vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ocean-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--dx, 20px), var(--dy, -30px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-surface,
+  .ocean-ray,
+  .ocean-mote {
+    animation: none;
+  }
+  .ocean-bubble {
+    display: none;
+  }
+}

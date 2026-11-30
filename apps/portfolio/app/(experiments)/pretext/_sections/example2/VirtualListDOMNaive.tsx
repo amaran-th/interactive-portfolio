@@ -32,9 +32,10 @@ export default function VirtualListDOMNaive({
   const parentRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const [scrollTop, setScrollTop] = useState(0);
-  const [measuredState, setMeasuredState] = useState<MeasuredState>(
-    () => ({ texts, heights: {} }),
-  );
+  const [measuredState, setMeasuredState] = useState<MeasuredState>(() => ({
+    texts,
+    heights: {},
+  }));
 
   // texts prop이 바뀐 경우 빈 heights 사용 (state가 따라잡기 전까지)
   const measuredHeights = useMemo(
@@ -58,7 +59,10 @@ export default function VirtualListDOMNaive({
       hi = offsets.length - 1;
     while (lo < hi) {
       const mid = (lo + hi) >> 1;
-      if (offsets[mid] + (measuredHeights[mid] ?? ESTIMATED_ITEM_HEIGHT) <= scrollTop)
+      if (
+        offsets[mid] + (measuredHeights[mid] ?? ESTIMATED_ITEM_HEIGHT) <=
+        scrollTop
+      )
         lo = mid + 1;
       else hi = mid;
     }

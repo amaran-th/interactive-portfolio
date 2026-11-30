@@ -24,7 +24,13 @@ const itemStyle: React.CSSProperties = {
   boxSizing: "border-box",
 };
 
-export default function DomList({ texts, width, startTimeRef, onDone, onCalcDone }: Props) {
+export default function DomList({
+  texts,
+  width,
+  startTimeRef,
+  onDone,
+  onCalcDone,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -60,7 +66,10 @@ export default function DomList({ texts, width, startTimeRef, onDone, onCalcDone
   }, [texts, width, startTimeRef, onDone, onCalcDone]);
 
   return (
-    <div ref={containerRef} style={{ position: "relative", width: width * 2 + COLUMN_GAP }}>
+    <div
+      ref={containerRef}
+      style={{ position: "relative", width: width * 2 + COLUMN_GAP }}
+    >
       {texts.map((text, i) => (
         <div
           key={i}

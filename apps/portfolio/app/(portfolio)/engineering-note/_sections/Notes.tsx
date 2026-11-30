@@ -11,7 +11,9 @@ import { useState } from "react";
 import { engineeringEntries } from "./data";
 
 export default function Notes() {
-  const sorted = [...engineeringEntries].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = [...engineeringEntries].sort((a, b) =>
+    b.date.localeCompare(a.date),
+  );
   const [openId, setOpenId] = useState<string>(sorted[0]?.id ?? "");
 
   return (

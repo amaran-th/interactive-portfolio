@@ -24,7 +24,13 @@ const itemStyle: React.CSSProperties = {
   boxSizing: "border-box",
 };
 
-export default function DomListNaive({ texts, width, startTimeRef, onDone, onCalcDone }: Props) {
+export default function DomListNaive({
+  texts,
+  width,
+  startTimeRef,
+  onDone,
+  onCalcDone,
+}: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -35,8 +41,8 @@ export default function DomListNaive({ texts, width, startTimeRef, onDone, onCal
     const calcStart = performance.now();
     const heights = refs.current.map((el) => {
       if (!el) return 0;
-      el.style.height = "auto";    // write: 레이아웃 무효화
-      return el.scrollHeight;       // read: 강제 reflow 발생
+      el.style.height = "auto"; // write: 레이아웃 무효화
+      return el.scrollHeight; // read: 강제 reflow 발생
     });
     onCalcDone(performance.now() - calcStart);
 
@@ -60,11 +66,16 @@ export default function DomListNaive({ texts, width, startTimeRef, onDone, onCal
   }, [texts, width, startTimeRef, onDone, onCalcDone]);
 
   return (
-    <div ref={containerRef} style={{ position: "relative", width: width * 2 + COLUMN_GAP }}>
+    <div
+      ref={containerRef}
+      style={{ position: "relative", width: width * 2 + COLUMN_GAP }}
+    >
       {texts.map((text, i) => (
         <div
           key={i}
-          ref={(el) => { refs.current[i] = el; }}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
           style={{ ...itemStyle, width }}
         >
           {text}

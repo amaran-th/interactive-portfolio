@@ -26,7 +26,12 @@ export default function Researches() {
 
   const lightboxPrev = () =>
     setLightbox((prev) =>
-      prev ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length } : null,
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.images.length) % prev.images.length,
+          }
+        : null,
     );
   const lightboxNext = () =>
     setLightbox((prev) =>
@@ -168,7 +173,12 @@ export default function Researches() {
                                   <button
                                     type="button"
                                     className="block cursor-zoom-in"
-                                    onClick={() => setLightbox({ images: research.images!, index: idx })}
+                                    onClick={() =>
+                                      setLightbox({
+                                        images: research.images!,
+                                        index: idx,
+                                      })
+                                    }
                                   >
                                     <Image
                                       src={image.src}
@@ -270,66 +280,73 @@ export default function Researches() {
         })}
       </section>
 
-      {lightbox && (() => {
-        const current = lightbox.images[lightbox.index];
-        const hasMultiple = lightbox.images.length > 1;
-        return (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
-            onClick={() => setLightbox(null)}
-          >
-            <button
-              type="button"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+      {lightbox &&
+        (() => {
+          const current = lightbox.images[lightbox.index];
+          const hasMultiple = lightbox.images.length > 1;
+          return (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
               onClick={() => setLightbox(null)}
             >
-              <X className="h-4 w-4" />
-            </button>
-
-            {hasMultiple && (
               <button
                 type="button"
-                className="absolute left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-                onClick={(e) => { e.stopPropagation(); lightboxPrev(); }}
+                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                onClick={() => setLightbox(null)}
               >
-                <ChevronLeft className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
-            )}
 
-            <figure
-              className="flex max-h-[90vh] max-w-[90vw] flex-col items-center gap-3"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Image
-                src={current.src}
-                alt={current.label}
-                width={0}
-                height={0}
-                sizes="100vw"
-                className="h-auto max-h-[80vh] w-auto max-w-[90vw] rounded-2xl shadow-2xl"
-              />
-              <figcaption className="text-sm text-gray-400">
-                {current.label}
-                {hasMultiple && (
-                  <span className="ml-2 text-gray-600">
-                    {lightbox.index + 1} / {lightbox.images.length}
-                  </span>
-                )}
-              </figcaption>
-            </figure>
+              {hasMultiple && (
+                <button
+                  type="button"
+                  className="absolute left-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    lightboxPrev();
+                  }}
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+              )}
 
-            {hasMultiple && (
-              <button
-                type="button"
-                className="absolute right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-                onClick={(e) => { e.stopPropagation(); lightboxNext(); }}
+              <figure
+                className="flex max-h-[90vh] max-w-[90vw] flex-col items-center gap-3"
+                onClick={(e) => e.stopPropagation()}
               >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            )}
-          </div>
-        );
-      })()}
+                <Image
+                  src={current.src}
+                  alt={current.label}
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  className="h-auto max-h-[80vh] w-auto max-w-[90vw] rounded-2xl shadow-2xl"
+                />
+                <figcaption className="text-sm text-gray-400">
+                  {current.label}
+                  {hasMultiple && (
+                    <span className="ml-2 text-gray-600">
+                      {lightbox.index + 1} / {lightbox.images.length}
+                    </span>
+                  )}
+                </figcaption>
+              </figure>
+
+              {hasMultiple && (
+                <button
+                  type="button"
+                  className="absolute right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    lightboxNext();
+                  }}
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              )}
+            </div>
+          );
+        })()}
     </>
   );
 }
