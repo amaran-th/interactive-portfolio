@@ -61,6 +61,7 @@ export default function SlideDeck({
         if (e.key === "ArrowRight") go(i + 1);
         if (e.key === "ArrowLeft") go(i - 1);
       }}
+      data-keep-dark={full || undefined}
       className={`flex flex-col gap-3 outline-none ${full ? "justify-center bg-gray-950 p-6" : ""}`}
       aria-roledescription="슬라이드"
     >

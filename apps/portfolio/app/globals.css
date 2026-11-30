@@ -26,11 +26,13 @@
 }
 
 /* ───────── 메인 — 맑은 바닷속 ─────────
- * 짙은 청록 — 수면 가까운 위쪽이 조금 밝고 아래로 갈수록 깊어진다.
- * 회색 글자는 청록 배경에서 대비가 떨어져 메인 안에서만 밝은 청록빛 회색으로 바꾸고,
- * 슬라이드(`data-slide-frame`) 안은 PDF와 같게 원래 회색으로 되돌린다.
+ * 청량한 터콰이즈 — 수면 가까운 위쪽이 가장 밝고 아래로 갈수록 조금씩 깊어진다.
+ * 카드는 투명한 유리(`glass`)라 뒤로 빛줄기·기포가 비친다.
+ * 회색 글자는 물빛 위에서 대비가 떨어져 메인 안에서만 밝은 물빛 회색으로 바꾸고,
+ * 슬라이드(`data-slide-frame`)와 원래 색으로 둘 곳(`data-keep-dark`) 안은 원래 회색으로 되돌린다.
  */
 :root {
+  --sea: #b6f4f7;
   --gray-200-base: var(--color-gray-200);
   --gray-300-base: var(--color-gray-300);
   --gray-400-base: var(--color-gray-400);
@@ -43,28 +45,30 @@
 }
 
 .ocean {
-  --color-gray-200: #e6f3f3;
-  --color-gray-300: #d3e7e8;
-  --color-gray-400: #c0d9db;
-  --color-gray-500: #a1c1c4;
-  --color-gray-600: #779a9e;
-  --color-gray-700: #4e7479;
-  --color-gray-800: #1f4b52;
-  --color-gray-900: #0c3a42;
-  --color-gray-950: #062a31;
+  --color-gray-200: #f0fbfc;
+  --color-gray-300: #e2f6f8;
+  --color-gray-400: #dcf4f6;
+  --color-gray-500: #c4ecf0;
+  --color-gray-600: #8bcfd7;
+  --color-gray-700: #4fa5b1;
+  --color-gray-800: #157a89;
+  --color-gray-900: #0b6474;
+  --color-gray-950: #07505e;
+  /* 밝은 물빛 위 글자가 묻히지 않게 아주 옅은 그림자 */
+  text-shadow: 0 1px 2px rgb(0 56 70 / 0.38);
   background: linear-gradient(
     180deg,
-    #0c5a63 0,
-    #0a4f58 320px,
-    #08444d 900px,
-    #073a43 1800px,
-    #06323a 3200px,
-    #052b33 5000px,
-    #04252c 100%
+    #11a3b8 0,
+    #0d97ad 320px,
+    #0a8ba3 900px,
+    #087f98 1800px,
+    #07748d 3000px,
+    #066981 4600px,
+    #055d74 100%
   );
 }
 
-.ocean [data-slide-frame] {
+.ocean :is([data-slide-frame], [data-keep-dark]) {
   --color-gray-200: var(--gray-200-base);
   --color-gray-300: var(--gray-300-base);
   --color-gray-400: var(--gray-400-base);
@@ -74,24 +78,31 @@
   --color-gray-800: var(--gray-800-base);
   --color-gray-900: var(--gray-900-base);
   --color-gray-950: var(--gray-950-base);
+  text-shadow: none;
 }
 
-/* 메인 카드 — 짙은 청록 반투명 + 배경 블러. 뒤로 지나가는 빛줄기·기포가 글자를 흐리지 않게 한다 */
+/* 위아래로 더 당겼을 때 보이는 바깥 배경 */
+html:has(.ocean),
+body:has(.ocean) {
+  background: #11a3b8;
+}
+
+/* 메인 카드 — 투명한 유리. 옅은 청록 그늘 + 배경 블러로 뒤에 비치는 빛줄기·기포가 글자를 흐리지 않게 한다 */
 @utility glass {
-  background-color: rgb(3 32 38 / 0.5);
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
-  backdrop-filter: blur(12px) saturate(1.15);
+  background-color: rgb(2 58 72 / 0.36);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 
 /* 수면 — 아래에서 올려다본 물결 빛 */
 .ocean-surface {
   position: absolute;
   inset: 0 -10% auto;
-  height: 220px;
+  height: 240px;
   background:
-    radial-gradient(60% 90px at 20% 0, rgb(170 240 235 / 0.16), transparent),
-    radial-gradient(45% 80px at 70% 0, rgb(160 235 230 / 0.12), transparent),
-    linear-gradient(180deg, rgb(150 230 225 / 0.12), transparent);
+    radial-gradient(60% 90px at 20% 0, rgb(235 255 255 / 0.3), transparent),
+    radial-gradient(45% 80px at 70% 0, rgb(225 255 255 / 0.24), transparent),
+    linear-gradient(180deg, rgb(220 255 255 / 0.16), transparent);
   animation: ocean-shimmer 14s ease-in-out infinite alternate;
 }
 
@@ -103,8 +114,8 @@
   transform: rotate(var(--angle, 12deg));
   background: linear-gradient(
     180deg,
-    rgb(180 245 238 / 0.12),
-    rgb(160 235 228 / 0.04) 45%,
+    rgb(240 255 255 / 0.18),
+    rgb(220 255 255 / 0.06) 45%,
     transparent
   );
   filter: blur(10px);
@@ -117,11 +128,11 @@
   position: absolute;
   bottom: -24px;
   border-radius: 9999px;
-  border: 1px solid rgb(210 245 240 / 0.14);
+  border: 1px solid rgb(235 255 255 / 0.2);
   background: radial-gradient(
     circle at 32% 30%,
-    rgb(240 255 252 / 0.22),
-    rgb(200 240 235 / 0.03) 55%,
+    rgb(255 255 255 / 0.3),
+    rgb(225 255 255 / 0.04) 55%,
     transparent 70%
   );
   filter: blur(0.6px);
@@ -133,7 +144,7 @@
 .ocean-mote {
   position: absolute;
   border-radius: 9999px;
-  background: rgb(200 240 235 / 0.2);
+  background: rgb(235 255 255 / 0.28);
   animation: ocean-drift var(--dur, 30s) ease-in-out infinite alternate;
   animation-delay: var(--delay, 0s);
 }
@@ -186,6 +197,22 @@
   }
   to {
     transform: translate3d(var(--dx, 20px), var(--dy, -30px), 0);
+  }
+}
+
+/* 푸터 해파리 — 누른 곳에 퍼지는 물결 고리 */
+.jelly-ripple {
+  animation: jelly-ripple 0.7s ease-out;
+}
+
+@keyframes jelly-ripple {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.08);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 

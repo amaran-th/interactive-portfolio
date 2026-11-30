@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, FlaskConical, NotebookPen } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  FileText,
+  FlaskConical,
+  NotebookPen,
+} from "lucide-react";
 import ActivityCards from "./_home/ActivityCards";
 import CareerSection from "./_home/CareerSection";
 import CoverArt from "./_home/CoverArt";
@@ -23,7 +29,7 @@ import ProjectAccordion from "./_home/ProjectAccordion";
 import ProjectSlides from "./_home/ProjectSlides";
 import { PROJECTS, getProject, type Project } from "./_home/projects";
 import ToyGrid from "./_home/ToyGrid";
-import { SectionTitle, SiteFooter } from "./_home/ui";
+import { Section, SiteFooter } from "./_home/ui";
 import { works as allWorks } from "./(portfolio)/playground/_sections/Works/data";
 
 export const metadata: Metadata = {
@@ -48,135 +54,164 @@ export default async function Home() {
     <div className="ocean relative min-h-screen overflow-x-clip">
       <OceanBackdrop />
 
-      <div className="relative mx-auto flex max-w-5xl flex-col gap-16 px-6 pt-14">
-        {/* 소개 + GitHub·블로그 최신 글 */}
-        <header className="flex flex-col gap-6">
-          <p className="text-sm text-gray-400">
-            {PROFILE.name} · {PROFILE.role}
-          </p>
-          <h1 className="text-4xl leading-tight font-bold tracking-tight break-keep whitespace-pre-line sm:text-5xl">
-            {PROFILE.headline}
-          </h1>
-          <p className="max-w-2xl text-pretty break-keep text-gray-400">
-            {PROFILE.intro}
-          </p>
+      {/* 소개 — 헤드라인과 PDF·GitHub·블로그 바로가기 */}
+      <header className="relative mx-auto max-w-7xl px-6 pt-20 pb-20 sm:pt-28 sm:pb-24">
+        <p className="text-[15px] font-semibold text-white">
+          {PROFILE.name} · {PROFILE.role}
+        </p>
+        <h1 className="mt-4 text-4xl leading-[1.15] font-bold tracking-tight break-keep whitespace-pre-line [text-shadow:0_2px_14px_rgba(0,52,66,0.4),0_1px_2px_rgba(0,52,66,0.45)] sm:text-6xl">
+          {PROFILE.headline}
+        </h1>
+        <div className="mt-8 flex flex-wrap gap-2 text-sm">
+          <Link
+            href="/pdf"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-semibold text-[#06718a] [text-shadow:none] transition-opacity hover:opacity-90"
+          >
+            <FileText className="size-4" />
+            PDF 포트폴리오
+          </Link>
+          {[
+            { href: PROFILE.github, label: "GitHub" },
+            { href: PROFILE.blog, label: "블로그" },
+          ].map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass inline-flex items-center gap-1 rounded-full border border-white/25 px-4 py-2 font-medium transition-colors hover:border-white/50"
+            >
+              {l.label}
+              <ArrowUpRight className="size-3.5" />
+            </a>
+          ))}
+        </div>
+      </header>
+
+      <main className="relative mx-auto flex max-w-7xl flex-col gap-20 px-6 sm:gap-28">
+        {/* 일하는 방식 — 아래 사례들의 요약. 카드마다 근거 사례로 이동한다 */}
+        <Section id="principles" eyebrow="Principles" title="일하는 방식">
+          <blockquote className="glass mb-3 rounded-xl border-l-4 border-(--sea) p-4 text-sm leading-relaxed font-medium text-pretty break-keep">
+            “{BELIEF}”
+          </blockquote>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {PRINCIPLES.map((p) => (
+              <li key={p.title}>
+                <a
+                  href={`#p-${p.ref}`}
+                  className="glass group flex h-full flex-col rounded-xl border border-white/10 p-4 transition-colors hover:border-white/25"
+                >
+                  <span className="text-sm font-semibold break-keep">
+                    {p.title}
+                  </span>
+                  <span className="mt-1 flex-1 text-sm leading-relaxed break-keep text-gray-400">
+                    {p.body}
+                  </span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs text-gray-500 group-hover:text-white">
+                    사례 보기
+                    <ArrowDown className="size-3" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        {/* 활동 — GitHub 잔디 | 블로그 최신 글 */}
+        <Section
+          id="activity"
+          eyebrow="Activity"
+          title="활동"
+          desc="GitHub 잔디와 블로그 최신 글"
+        >
           <ActivityCards
             profile={profile}
             contributions={contributions}
             posts={posts}
           />
-        </header>
+        </Section>
 
-        <main className="flex flex-col gap-16">
-          {/* 일하는 방식 — 아래 사례들의 요약. 카드마다 근거 사례로 이동한다 */}
-          <section>
-            <SectionTitle id="principles" title="일하는 방식" />
-            <blockquote className="mb-3 rounded-xl border border-cyan-200/25 bg-cyan-200/5 p-4 text-sm leading-relaxed text-pretty break-keep text-cyan-50">
-              “{BELIEF}”
-            </blockquote>
-            <ul className="grid gap-3 sm:grid-cols-3">
-              {PRINCIPLES.map((p) => (
-                <li key={p.title}>
-                  <a
-                    href={`#p-${p.ref}`}
-                    className="group flex h-full flex-col rounded-xl border border-white/10 glass p-4 transition-colors hover:border-white/25"
-                  >
-                    <span className="text-sm font-semibold break-keep">
-                      {p.title}
-                    </span>
-                    <span className="mt-1 flex-1 text-sm leading-relaxed break-keep text-gray-400">
-                      {p.body}
-                    </span>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs text-gray-500 group-hover:text-white">
-                      사례 보기
-                      <ArrowDown className="size-3" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+        {/* 실무 프로젝트 */}
+        <Section
+          id="projects"
+          eyebrow="Work"
+          title="실무 프로젝트"
+          desc="주식회사 비멕스 · 프론트엔드 개발"
+          anchors={PROJECT_GROUPS.map((g) => ({
+            id: `g-${g.id}`,
+            label: g.title,
+          }))}
+        >
+          <div className="flex flex-col gap-12">
+            {PROJECT_GROUPS.map((g) => (
+              <WorkGroup key={g.id} g={g} />
+            ))}
+          </div>
+        </Section>
 
-          {/* 실무 프로젝트 */}
-          <section>
-            <SectionTitle
-              id="projects"
-              title="실무 프로젝트"
-              desc="주식회사 비멕스 · 프론트엔드 개발"
-            />
-            <div className="flex flex-col gap-8">
-              {PROJECT_GROUPS.map((g) => (
-                <WorkGroup key={g.id} g={g} />
-              ))}
-            </div>
-          </section>
+        {/* 팀 프로젝트 */}
+        <Section
+          id="team"
+          eyebrow="Team"
+          title="팀 프로젝트"
+          desc="우아한테크코스·동아리·졸업과제·공모전"
+        >
+          <div className="flex flex-col gap-2">
+            {team.map((p) => (
+              <ProjectAccordion
+                key={p.id}
+                id={p.id}
+                title={p.title}
+                meta={`${p.kicker} · ${p.summary}`}
+                thumb={<Thumb p={p} />}
+              >
+                <ProjectSlides p={p} />
+              </ProjectAccordion>
+            ))}
+          </div>
+        </Section>
 
-          {/* 팀 프로젝트 */}
-          <section>
-            <SectionTitle
-              id="team"
-              title="팀 프로젝트"
-              desc="우아한테크코스·동아리·졸업과제·공모전"
-            />
-            <div className="flex flex-col gap-2">
-              {team.map((p) => (
-                <ProjectAccordion
-                  key={p.id}
-                  id={p.id}
-                  title={p.title}
-                  meta={`${p.kicker} · ${p.summary}`}
-                  thumb={<Thumb p={p} />}
-                >
-                  <ProjectSlides p={p} />
-                </ProjectAccordion>
-              ))}
-            </div>
-          </section>
+        {/* 이력 — 경력·교육·수상·자격, 보유 기술, 커뮤니티 운영 경험 */}
+        <CareerSection />
 
-          {/* 이력 — 경력·교육·수상·자격, 보유 기술, 커뮤니티 운영 경험 */}
-          <CareerSection />
-
-          {/* 토이 프로젝트 */}
-          <section>
-            <SectionTitle
-              id="toys"
-              title="토이 프로젝트 (feat. 바이브코딩)"
-              desc="Claude Code와 Codex를 활용해 개발한 개인 프로젝트 웹 서비스입니다."
-            />
-            <ToyGrid works={toys} summaries={TOY_SUMMARIES} />
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {[
-                {
-                  href: "/interaction-lab",
-                  label: "Interaction Lab",
-                  desc: "사용자 피드백으로 고친 UX 기록",
-                  icon: FlaskConical,
-                },
-                {
-                  href: "/engineering-note",
-                  label: "Engineering Note",
-                  desc: "기술 문제를 실험으로 확인한 기록",
-                  icon: NotebookPen,
-                },
-              ].map(({ href, label, desc, icon: Icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group flex flex-col gap-1 rounded-xl border border-white/10 glass px-4 py-3 transition-colors hover:border-white/25"
-                >
-                  <span className="inline-flex items-center gap-2 text-sm font-medium">
-                    <Icon className="size-4 text-gray-400" />
-                    {label}
-                  </span>
-                  <span className="text-xs break-keep text-gray-500">
-                    {desc}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        </main>
-      </div>
+        {/* 토이 프로젝트 */}
+        <Section
+          id="toys"
+          eyebrow="Side"
+          title="토이 프로젝트"
+          desc="feat. 바이브코딩 — Claude Code와 Codex를 활용해 개발한 개인 프로젝트 웹 서비스입니다."
+        >
+          <ToyGrid works={toys} summaries={TOY_SUMMARIES} />
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[
+              {
+                href: "/interaction-lab",
+                label: "Interaction Lab",
+                desc: "사용자 피드백으로 고친 UX 기록",
+                icon: FlaskConical,
+              },
+              {
+                href: "/engineering-note",
+                label: "Engineering Note",
+                desc: "기술 문제를 실험으로 확인한 기록",
+                icon: NotebookPen,
+              },
+            ].map(({ href, label, desc, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="glass group flex flex-col gap-1 rounded-xl border border-white/10 px-4 py-3 transition-colors hover:border-white/25"
+              >
+                <span className="inline-flex items-center gap-2 text-sm font-medium">
+                  <Icon className="size-4 text-gray-400" />
+                  {label}
+                </span>
+                <span className="text-xs break-keep text-gray-500">{desc}</span>
+              </Link>
+            ))}
+          </div>
+        </Section>
+      </main>
       <SiteFooter />
     </div>
   );

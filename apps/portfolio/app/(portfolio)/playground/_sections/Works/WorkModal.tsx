@@ -61,7 +61,8 @@ export default function WorkModal({
   }, [isOpen, selectedIndex]);
 
   return (
-    <div className="fixed inset-0 z-50" onClick={onClose}>
+    // data-keep-dark: 메인(밝은 테마) 안에서 열려도 원래 어두운 색을 쓴다
+    <div data-keep-dark className="fixed inset-0 z-50" onClick={onClose}>
       <div
         className="absolute inset-0"
         style={{

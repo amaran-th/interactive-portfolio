@@ -11,6 +11,8 @@ export const PROFILE = {
   github: "https://github.com/amaran-th",
   githubUser: "amaran-th",
   blog: "https://amaran-th.vercel.app",
+  /** 이 포트폴리오 사이트 — PDF 포트폴리오 쪽 아래에 적는다 */
+  site: "https://amaranth-portfolio.vercel.app",
   facts: [
     { label: "경력", value: "1년 7개월", note: "+ 인턴 6개월" },
     {
@@ -2101,6 +2103,24 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
  * 토이 프로젝트 한 줄 설명 (Playground Works의 path 기준).
  * 서비스 앱의 재치 있는 문구 대신, 처음 보는 사람이 무슨 도구인지 바로 알 수 있게 쓴다.
  */
+/**
+ * PDF 포트폴리오(`/pdf`, PPT 규격)의 2~11장에 넣을 실무 사례 — 적은 순서대로 한 장씩.
+ * 성과(수치·결과)가 분명한 사례를 고른다. 장 내용은 각 사례의 `METRICS`·`sections[].metrics`·`context`·`decision`·`result`에서 만든다.
+ * 1장(자기소개·기본 이력·보유 기술)과 마지막 장(커뮤니티 운영·토이 프로젝트)은 따로 고르지 않는다.
+ */
+export const DECK_PROJECTS = [
+  "gps",
+  "swagger",
+  "bowtie",
+  "stream",
+  "refactor",
+  "agent",
+  "gis-tiles",
+  "gis-overlay",
+  "gis-lowpower",
+  "gis-equipment",
+];
+
 export const TOY_SUMMARIES: Record<string, string> = {
   "/voyager":
     "보이저 1호의 1광일 도달을 기념해 NASA 기록 16개를 스크롤로 따라가는 8비트 연대기",

@@ -1,7 +1,7 @@
 import type { Contributions } from "./feeds";
 
 const LEVEL_COLORS = [
-  "rgba(255,255,255,0.06)",
+  "rgba(255,255,255,0.12)",
   "#0e4429",
   "#006d32",
   "#26a641",

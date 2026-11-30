@@ -1,6 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { COMMUNITY, CORE_SKILLS, PROFILE, SKILLS, TIMELINE } from "./data";
-import { Chip, SectionTitle } from "./ui";
+import { Chip, Section, SectionTitle } from "./ui";
 import VideoToggle from "./VideoToggle";
 
 const KIND = {
@@ -15,18 +15,26 @@ const TIMELINE_DESC = [...TIMELINE].sort((a, b) =>
   b.date.slice(0, 7).localeCompare(a.date.slice(0, 7)),
 );
 
+/** 왼쪽 제목 아래 하위 앵커 */
+const ANCHORS = [
+  { id: "career-timeline", label: "타임라인" },
+  { id: "skills", label: "보유 기술" },
+  { id: "community", label: "커뮤니티 운영 경험" },
+];
+
 /**
  * 메인의 이력 섹션 — 핵심 이력 4칸 + 2열(타임라인 | 보유 기술·커뮤니티 운영 경험).
  * 타임라인의 `ref`는 같은 페이지의 프로젝트 앵커라 `<a href="#…">`로 이동한다(hashchange로 슬라이드가 열린다).
  */
 export default function CareerSection() {
   return (
-    <section>
-      <SectionTitle
-        id="career"
-        title="이력"
-        desc="경력·교육·수상·자격과 보유 기술, 커뮤니티 운영 경험"
-      />
+    <Section
+      id="career"
+      eyebrow="Career"
+      title="이력"
+      desc="경력·교육·수상·자격과 보유 기술, 커뮤니티 운영 경험"
+      anchors={ANCHORS}
+    >
       <dl className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {PROFILE.facts.map((f) => (
           <div
@@ -41,7 +49,7 @@ export default function CareerSection() {
       </dl>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <section>
-          <SectionTitle sub title="타임라인" />
+          <SectionTitle sub id="career-timeline" title="타임라인" />
           <div className="mb-5 flex flex-wrap gap-4 text-xs text-gray-400">
             {Object.values(KIND).map((k) => (
               <span key={k.label} className="inline-flex items-center gap-1.5">
@@ -84,6 +92,7 @@ export default function CareerSection() {
           <section>
             <SectionTitle
               sub
+              id="skills"
               title="보유 기술"
               action={
                 <span className="inline-flex items-center gap-1.5 text-xs text-gray-400">
@@ -200,6 +209,6 @@ export default function CareerSection() {
           </section>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

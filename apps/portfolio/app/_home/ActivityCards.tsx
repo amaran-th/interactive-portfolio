@@ -5,7 +5,7 @@ import { PROFILE } from "./data";
 import type { BlogPost, Contributions, GithubProfile } from "./feeds";
 import { GithubIcon } from "./icons";
 
-/** 메인 소개 아래 — GitHub 프로필·잔디 | 블로그 최신 글을 2:3으로 나란히(lg 미만은 위아래). 블로그 글은 썸네일 카드를 가로로 늘어놓는다(sm 미만은 가로로 넘겨 본다) */
+/** 메인 활동 섹션 — GitHub 프로필·잔디 | 블로그 최신 글을 2:3으로 나란히(lg 미만은 위아래). 블로그 글은 썸네일 카드를 가로로 늘어놓는다(sm 미만은 가로로 넘겨 보고, lg 이상은 칸이 좁아 3개만) */
 export default function ActivityCards({
   profile,
   contributions,
@@ -143,9 +143,12 @@ function PostsCard({ posts }: { posts: BlogPost[] }) {
         label="amaranth.log"
       />
       {posts.length ? (
-        <ul className="flex snap-x snap-mandatory gap-1 overflow-x-auto p-2 sm:grid sm:grid-cols-4 sm:overflow-visible">
-          {posts.map((p) => (
-            <li key={p.href} className="w-40 shrink-0 snap-start sm:w-auto">
+        <ul className="flex snap-x snap-mandatory gap-1 overflow-x-auto p-2 sm:grid sm:grid-cols-4 sm:overflow-visible lg:grid-cols-3">
+          {posts.map((p, i) => (
+            <li
+              key={p.href}
+              className={`w-40 shrink-0 snap-start sm:w-auto ${i >= 3 ? "lg:hidden" : ""}`}
+            >
               <a
                 href={p.href}
                 target="_blank"

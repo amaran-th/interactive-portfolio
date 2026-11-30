@@ -73,6 +73,7 @@ export default function VideoToggle({
           // 바깥(배경)을 누르면 닫는다
           if (e.target === e.currentTarget) closeModal();
         }}
+        data-keep-dark
         className="m-auto w-[min(1100px,92vw)] rounded-xl border border-white/10 bg-gray-950 p-0 text-white backdrop:bg-black/70"
       >
         <div className="flex items-center gap-3 px-4 py-3">
