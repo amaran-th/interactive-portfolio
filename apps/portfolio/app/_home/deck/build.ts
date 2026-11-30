@@ -1,4 +1,14 @@
-import type { CaseStudy, Focus, Metric, ProjectGroup, Shot } from "../data";
+import type {
+  CaseStudy,
+  DiagramId,
+  FigureId,
+  Focus,
+  Metric,
+  ProjectGroup,
+  Section,
+  Shot,
+} from "../data";
+import type { FlowSpec } from "../slides/flows";
 
 /**
  * PDF 포트폴리오(`/pdf`) 덱 모델 — 1장 자기소개, 사례마다 한 장, 마지막 장 기타 활동.
@@ -19,7 +29,12 @@ export type DeckProject = {
   id: string;
   /** 덱 안의 쪽 번호(2부터) */
   no: number;
+  /** 묶음(`PROJECT_GROUPS`) id — 장의 색을 고른다. 묶음에 없으면 빈 문자열 */
+  groupId: string;
   group: string;
+  /** 덱 안에서 같은 묶음 장 가운데 몇 번째인지(1부터)와 그 수 */
+  groupPos: number;
+  groupCount: number;
   period?: string;
   focus: Focus;
   title: string;
@@ -31,9 +46,22 @@ export type DeckProject = {
   problem: string[];
   actions: string[];
   stack: string[];
-  /** 실제 화면 캡처 — `images[0]`, 없으면 장(`sections[].shots`)의 첫 캡처 */
-  shot?: Shot;
+  /** 장 오른쪽에 둘 그림(`caseFigure`) */
+  figure?: DeckFigure;
 };
+
+/**
+ * 사례 장의 그림 — 주제를 이해시키는 그림 하나(수치 막대는 쓰지 않는다). 고르는 순서(`caseFigure`):
+ * 사례에 정한 설명 도식(`CaseStudy.figure`) → 실제 화면 캡처 → 장의 설명 도식(`Section.figure`)
+ * → 단계 흐름 도식(`FLOWS`) → 타일 도식 → 장의 전·후 비교 또는 단계(앞에 있는 장 먼저).
+ */
+export type DeckFigure =
+  | { kind: "svg"; id: FigureId }
+  | { kind: "shot"; shot: Shot }
+  | { kind: "flow"; flow: FlowSpec }
+  | { kind: "tiles" }
+  | { kind: "compare"; compare: NonNullable<Section["compare"]> }
+  | { kind: "steps"; title: string; steps: NonNullable<Section["steps"]> };
 
 export type DeckToy = {
   title: string;
@@ -48,6 +76,8 @@ export type DeckSource = {
   metrics: Metric[];
   /** 넣을 사례 id — 적은 순서대로 한 장씩 */
   ids: string[];
+  /** 단계 흐름 도식(`slides/flows.ts`의 `FLOWS`) */
+  flows?: Partial<Record<DiagramId, FlowSpec>>;
   toys: DeckToy[];
 };
 
@@ -118,16 +148,45 @@ export function remainingOutcomes(
   );
 }
 
+export function caseFigure(
+  c: CaseStudy,
+  flows: Partial<Record<DiagramId, FlowSpec>> = {},
+): DeckFigure | undefined {
+  if (c.figure) return { kind: "svg", id: c.figure };
+  const shot = c.images?.[0] ?? c.sections?.flatMap((s) => s.shots ?? [])[0];
+  if (shot) return { kind: "shot", shot };
+  const sections = c.sections ?? [];
+  const drawn = sections.find((s) => s.figure)?.figure;
+  if (drawn) return { kind: "svg", id: drawn };
+  const diagrams = sections.flatMap((s) => (s.diagram ? [s.diagram] : []));
+  for (const id of diagrams) {
+    const flow = flows[id];
+    if (flow) return { kind: "flow", flow };
+  }
+  if (diagrams.includes("gis-tiles")) return { kind: "tiles" };
+  for (const s of sections) {
+    if (s.compare) return { kind: "compare", compare: s.compare };
+    if (s.steps) return { kind: "steps", title: s.title, steps: s.steps };
+  }
+  return undefined;
+}
+
 export function buildDeck(src: DeckSource): Deck {
+  const groupOf = (id: string) =>
+    src.groups.find((x) => x.projects.includes(id));
   const projects = src.ids.map((id, i): DeckProject => {
     const c = src.cases.find((x) => x.id === id);
     if (!c) throw new Error(`DECK_PROJECTS: 없는 사례 id "${id}"`);
-    const g = src.groups.find((x) => x.projects.includes(id));
+    const g = groupOf(id);
+    const same = src.ids.filter((x) => groupOf(x) === g);
     const metrics = caseMetrics(c, src.metrics);
     return {
       id,
       no: i + 2,
+      groupId: g?.id ?? "",
       group: g?.title ?? c.kicker,
+      groupPos: same.indexOf(id) + 1,
+      groupCount: same.length,
       period: c.period ?? g?.period,
       focus: c.focus,
       title: c.title,
@@ -137,8 +196,12 @@ export function buildDeck(src: DeckSource): Deck {
       problem: Array.isArray(c.context) ? c.context : [c.context],
       actions: c.decision,
       stack: c.stack,
-      shot: c.images?.[0] ?? c.sections?.flatMap((s) => s.shots ?? [])[0],
+      figure: caseFigure(c, src.flows),
     };
   });
-  return { total: projects.length + 2, projects, toys: src.toys };
+  return {
+    total: projects.length + 2,
+    projects,
+    toys: src.toys,
+  };
 }

@@ -1,13 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildDeck, caseMetrics, remainingOutcomes } from "./build.ts";
+import {
+  buildDeck,
+  caseFigure,
+  caseMetrics,
+  remainingOutcomes,
+} from "./build.ts";
 import { CASES, DECK_PROJECTS, METRICS, PROJECT_GROUPS } from "../data.ts";
+import { FLOWS } from "../slides/flows.ts";
 
 const deck = buildDeck({
   cases: CASES,
   groups: PROJECT_GROUPS,
   metrics: METRICS,
   ids: DECK_PROJECTS,
+  flows: FLOWS,
   toys: [],
 });
 
@@ -66,4 +73,43 @@ test("수치 카드의 숫자를 모두 담은 결과 문장은 뺀다", () => {
     remainingOutcomes(["합계 30분 → 5분 미만", "절차 정착"], ms),
     ["절차 정착"],
   );
+});
+
+test("같은 묶음 장은 덱 안 순서와 수를 안다", () => {
+  const pos = (id: string) => {
+    const p = deck.projects.find((x) => x.id === id)!;
+    return [p.groupId, p.groupPos, p.groupCount];
+  };
+  assert.deepEqual(pos("gps"), ["refinery", 1, 5]);
+  assert.deepEqual(pos("refactor"), ["refinery", 5, 5]);
+  assert.deepEqual(pos("agent"), ["inhouse", 1, 1]);
+  assert.deepEqual(pos("gis-equipment"), ["gis", 4, 4]);
+});
+
+test("모든 사례 장에 그림이 있고, 사례에 맞는 종류를 고른다", () => {
+  const kinds = Object.fromEntries(
+    deck.projects.map((p) => [
+      p.id,
+      p.figure?.kind === "svg" ? `svg:${p.figure.id}` : p.figure?.kind,
+    ]),
+  );
+  for (const p of deck.projects) assert.ok(p.figure, p.id);
+  assert.deepEqual(kinds, {
+    gps: "compare",
+    swagger: "flow",
+    bowtie: "shot",
+    stream: "steps",
+    refactor: "svg:refactor-inject",
+    agent: "svg:agent-arch",
+    "gis-tiles": "tiles",
+    "gis-overlay": "svg:gis-lod",
+    "gis-lowpower": "svg:gis-raster",
+    "gis-equipment": "svg:gis-georef",
+  });
+});
+
+test("사례에 정한 그림이 캡처·흐름 도식보다 먼저", () => {
+  const c = CASES.find((x) => x.id === "agent")!;
+  assert.equal(caseFigure({ ...c, figure: undefined }, FLOWS)?.kind, "flow");
+  assert.deepEqual(caseFigure(c, FLOWS), { kind: "svg", id: "agent-arch" });
 });

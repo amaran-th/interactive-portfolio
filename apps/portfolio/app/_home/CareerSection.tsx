@@ -1,5 +1,6 @@
-import { ArrowUp } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 import { COMMUNITY, CORE_SKILLS, PROFILE, SKILLS, TIMELINE } from "./data";
+import { withDuration } from "./period";
 import { Chip, Section, SectionTitle } from "./ui";
 import VideoToggle from "./VideoToggle";
 
@@ -64,16 +65,19 @@ export default function CareerSection() {
                 <span
                   className={`absolute top-1.5 -left-[29px] size-2.5 rounded-full ring-4 ring-gray-950 ${KIND[t.kind].dot}`}
                 />
-                <p className="font-mono text-[11px] text-gray-500">{t.date}</p>
+                <p className="font-mono text-[11px] text-gray-500">
+                  {withDuration(t.date)}
+                </p>
                 <p className="text-sm font-medium break-keep">
                   {t.title}
                   {t.ref ? (
                     <a
                       href={`#${t.ref}`}
-                      className="ml-2 inline-flex items-center gap-0.5 align-middle text-xs font-normal text-gray-500 transition-colors hover:text-white"
+                      aria-label={`${t.title} — 프로젝트 자세히 보기`}
+                      title="프로젝트 자세히 보기"
+                      className="ml-2 inline-flex size-6 items-center justify-center rounded-full border border-white/25 bg-white/10 align-middle text-white transition-colors hover:border-white/60 hover:bg-white/25"
                     >
-                      프로젝트
-                      <ArrowUp className="size-3" />
+                      <ScanSearch className="size-3.5" />
                     </a>
                   ) : null}
                 </p>
@@ -147,7 +151,7 @@ export default function CareerSection() {
                         {c.name}
                       </span>
                       <span className="shrink-0 font-mono text-xs text-gray-500">
-                        {c.period}
+                        {withDuration(c.period)}
                       </span>
                     </p>
                   </div>

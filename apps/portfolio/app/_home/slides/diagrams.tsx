@@ -1,3 +1,5 @@
+import type { FlowSpec } from "./flows";
+
 /**
  * 슬라이드용 정적 도식. 토글·드래그 없이 "개편 전 / 개편 후"를 한 장에 나란히 보여 준다.
  * 도형 배치는 설명용이며 실제 지도·도면·데이터가 아니다. 수치는 이력서의 측정값이다.
@@ -162,7 +164,13 @@ export function CoordDiagram() {
 
 const GRID = 8;
 
-function TileGrid({ tiled }: { tiled: boolean }) {
+export function TileGrid({
+  tiled,
+  className = "h-full max-h-[260px] w-auto shrink-0",
+}: {
+  tiled: boolean;
+  className?: string;
+}) {
   const view = { x: 2.3, y: 2.6, w: 3.2, h: 2.2 };
   const on = (i: number, j: number) =>
     !tiled ||
@@ -174,7 +182,7 @@ function TileGrid({ tiled }: { tiled: boolean }) {
   return (
     <svg
       viewBox={`0 0 ${GRID * c} ${GRID * c}`}
-      className="h-full max-h-[260px] w-auto shrink-0"
+      className={className}
       aria-hidden
     >
       <rect width={GRID * c} height={GRID * c} rx="6" fill="#0b1220" />
@@ -262,117 +270,6 @@ export function TilesDiagram() {
       </div>
       <Note>
         흰 사각형이 화면 영역입니다. 칸 수는 설명용, 수치는 실제 측정값입니다.
-      </Note>
-    </div>
-  );
-}
-
-/* ───────── GIS 마커 LOD ───────── */
-
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** 촬영 경로를 따라 몰린 마커 1,387개와, 격자 칸마다 하나씩 남긴 대표 138개 (고정 시드) */
-const MARKERS = (() => {
-  const rand = mulberry32(7);
-  const paths = [
-    [
-      [10, 20],
-      [90, 30],
-    ],
-    [
-      [20, 80],
-      [85, 60],
-    ],
-    [
-      [50, 5],
-      [45, 95],
-    ],
-    [
-      [5, 50],
-      [60, 45],
-    ],
-  ];
-  const all: [number, number][] = [];
-  for (let k = 0; k < 1387; k++) {
-    const [[x1, y1], [x2, y2]] = paths[k % paths.length];
-    const t = rand();
-    all.push([
-      x1 + (x2 - x1) * t + (rand() - 0.5) * 9,
-      y1 + (y2 - y1) * t + (rand() - 0.5) * 9,
-    ]);
-  }
-  const cells = new Map<string, { p: [number, number]; n: number }>();
-  for (const p of all) {
-    const key = `${Math.floor(p[0] / 6)}:${Math.floor(p[1] / 6)}`;
-    const c = cells.get(key);
-    if (c) c.n++;
-    else cells.set(key, { p, n: 1 });
-  }
-  const lod = [...cells.values()]
-    .sort((a, b) => b.n - a.n)
-    .slice(0, 138)
-    .map((c) => c.p);
-  return { all, lod };
-})();
-
-function Dots({ lod }: { lod: boolean }) {
-  const pts = lod ? MARKERS.lod : MARKERS.all;
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      className="h-full max-h-[260px] w-auto shrink-0"
-      aria-hidden
-    >
-      <rect width="100" height="100" rx="4" fill="#0b1220" />
-      {pts.map(([x, y], i) => (
-        <circle
-          key={i}
-          cx={x}
-          cy={y}
-          r={lod ? 1.3 : 0.9}
-          fill={lod ? "rgb(125,211,252)" : "rgba(251,113,133,0.7)"}
-        />
-      ))}
-    </svg>
-  );
-}
-
-export function LodDiagram() {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <h4 className="mb-4 text-xl font-bold">
-        줌이 낮을 때는 가까운 마커를 묶어 대표만
-      </h4>
-      <div className="flex min-h-0 flex-1 gap-5">
-        <Panel tone="before" title="LOD 없음">
-          <div className="flex min-h-0 flex-1 gap-5">
-            <Dots lod={false} />
-            <div className="flex flex-col justify-center gap-4">
-              <Stat label="그리는 마커" value="1,387" tone="before" />
-              <Stat label="개요 화면 이동" value="8.2fps" tone="before" />
-            </div>
-          </div>
-        </Panel>
-        <Panel tone="after" title="마커 LOD 적용">
-          <div className="flex min-h-0 flex-1 gap-5">
-            <Dots lod />
-            <div className="flex flex-col justify-center gap-4">
-              <Stat label="그리는 마커" value="138" tone="after" />
-              <Stat label="개요 화면 이동" value="12.8fps" tone="after" />
-            </div>
-          </div>
-        </Panel>
-      </div>
-      <Note>
-        GPU 가속을 쓸 수 없는 환경에서 측정했습니다. 점 배치는 설명용입니다.
       </Note>
     </div>
   );
@@ -616,26 +513,7 @@ export function GeorefDiagram() {
 
 /* ───────── 단계 흐름 ───────── */
 
-export type FlowStep = {
-  label: string;
-  sub?: string;
-  tone?: "accent" | "human";
-};
-
-export function FlowDiagram({
-  title,
-  steps,
-  metric,
-  before,
-  after,
-}: {
-  title: string;
-  steps: FlowStep[];
-  /** 전후 비교 지표 이름 */
-  metric: string;
-  before: { label: string; value: string };
-  after: { label: string; value: string };
-}) {
+export function FlowDiagram({ title, steps, metric, before, after }: FlowSpec) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <h4 className="mb-5 text-xl font-bold">{title}</h4>

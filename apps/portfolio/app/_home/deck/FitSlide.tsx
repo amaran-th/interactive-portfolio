@@ -27,7 +27,7 @@ export default function FitSlide({ children }: { children: React.ReactNode }) {
     <div
       ref={ref}
       data-fit
-      className="relative w-full overflow-hidden rounded-lg shadow-[0_20px_50px_-20px_rgba(0,40,50,0.6)]"
+      className="relative w-full overflow-hidden rounded-md border border-slate-300"
       style={{ height: H * scale }}
     >
       <div

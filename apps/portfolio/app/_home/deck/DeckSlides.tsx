@@ -1,82 +1,67 @@
 /* eslint-disable @next/next/no-img-element -- 인쇄용 고정 크기 장이라 이미지를 그대로 쓴다 */
-import { Check } from "lucide-react";
 import { COMMUNITY, CORE_SKILLS, PROFILE, SKILLS, TIMELINE } from "../data";
-import type { Shot } from "../data";
-import type { Deck, DeckMetric, DeckProject } from "./build";
+import { GithubIcon } from "../icons";
+import { withDuration } from "../period";
+import { TileGrid } from "../slides/diagrams";
+import { FIGURE_TITLES, LightFigure } from "../slides/figures";
+import type { Deck, DeckFigure, DeckMetric, DeckProject } from "./build";
 
 /**
- * PDF 포트폴리오 한 장 — 960×540 고정. 메인 사이트처럼 터콰이즈 물빛 위에 투명한 카드를 얹는다.
- * 인쇄(PDF)에 그대로 나오도록 애니메이션·backdrop-filter 없이 그라디언트로만 그린다.
+ * PDF 포트폴리오 한 장 — 960×540 고정, 흰 바탕. 꾸밈보다 읽기 쉬운 위계를 우선하고, 상자·색을 아낀다.
+ * - 프로젝트 묶음마다 색(`TONES`) 하나 — 위쪽 띠·묶음 이름·성과 수치·라벨에만 써서 같은 프로젝트 장끼리 묶어 보이게 한다.
+ * - 사례 장: 머리줄(묶음 · n/m · 성격 · 기간) → 제목 → 요약 → 성과 수치 한 줄(상자 없음) → 문제·해결·결과 | 그림 하나.
+ * - 그림(`DeckFigure`)은 캡처·흐름·지도 도식·전후 비교·단계·수치 막대 가운데 하나만, 상자 없이.
+ * - 인쇄(PDF) 뷰어에서 상자처럼 보이는 그림자·투명도·필터·그라디언트를 쓰지 않는다.
  * 넘침 검사는 `data-deck-body`(본문 영역) 기준.
  */
 
-const SEA =
-  "linear-gradient(168deg, #11a3b8 0%, #0b93aa 30%, #08829b 62%, #066c84 100%)";
-const SAND = "#ffe6b0";
-const SITE = PROFILE.site.replace(/^https?:\/\//, "");
+type Tone = { main: string; tint: string; line: string };
 
-const card =
-  "rounded-xl border border-white/20 bg-[rgba(2,52,64,0.42)] [box-shadow:inset_0_1px_0_rgba(255,255,255,0.12)]";
+/** 1장·마지막 장 */
+const BASE: Tone = { main: "#0e7490", tint: "#ecfeff", line: "#a5f3fc" };
+/** 묶음(`PROJECT_GROUPS` id)별 색 — 없는 묶음은 BASE */
+const TONES: Record<string, Tone> = {
+  refinery: { main: "#1d4ed8", tint: "#eff6ff", line: "#bfdbfe" },
+  inhouse: { main: "#6d28d9", tint: "#f5f3ff", line: "#ddd6fe" },
+  gis: { main: "#047857", tint: "#ecfdf5", line: "#a7f3d0" },
+};
+/** 1장 경력·수상 — 따로 묶고 제목 색으로도 가른다 */
+const KIND_TONE = {
+  work: { label: "경력", main: "#0369a1" },
+  award: { label: "수상", main: "#b45309" },
+} as const;
 
-/** 수면에서 내려오는 고정 빛줄기 */
-const RAYS = [
-  { left: "6%", w: 90, h: 420, a: 16 },
-  { left: "24%", w: 140, h: 520, a: 10 },
-  { left: "47%", w: 70, h: 380, a: 6 },
-  { left: "66%", w: 160, h: 560, a: 2 },
-  { left: "86%", w: 100, h: 460, a: -5 },
-];
+const host = (url: string) => url.replace(/^https?:\/\//, "");
+const SITE = host(PROFILE.site);
+const pad = (n: number) => String(n).padStart(2, "0");
 
 function Frame({
   no,
   total,
+  tone,
   footer,
   children,
 }: {
   no: number;
   total: number;
+  tone: Tone;
   footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <div
       data-deck-slide
-      className="relative flex h-[540px] w-[960px] flex-col overflow-hidden font-sans text-white [text-shadow:0_1px_2px_rgba(0,50,62,0.4)]"
-      style={{ background: SEA }}
+      className="relative flex h-[540px] w-[960px] flex-col overflow-hidden bg-white font-sans text-slate-900"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute inset-x-0 top-0 h-40"
-          style={{
-            background:
-              "radial-gradient(55% 80px at 22% 0, rgba(235,255,255,0.24), transparent), radial-gradient(40% 70px at 72% 0, rgba(225,255,255,0.18), transparent)",
-          }}
-        />
-        {RAYS.map((r) => (
-          <div
-            key={r.left}
-            className="absolute -top-8 origin-top"
-            style={{
-              left: r.left,
-              width: r.w,
-              height: r.h,
-              transform: `rotate(${r.a}deg)`,
-              background:
-                "linear-gradient(180deg, rgba(240,255,255,0.14), rgba(220,255,255,0.04) 50%, transparent)",
-              maskImage:
-                "linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent)",
-            }}
-          />
-        ))}
-      </div>
-      <div className="relative flex min-h-0 flex-1 flex-col px-12 pt-8 pb-6">
+      <div className="h-1.5 shrink-0" style={{ background: tone.main }} />
+      <div className="flex min-h-0 flex-1 flex-col px-12 pt-6 pb-4">
         <div data-deck-body className="flex min-h-0 flex-1 flex-col">
           {children}
         </div>
-        <div className="mt-3 flex shrink-0 items-end justify-between gap-6 text-[11px] text-white/90">
+        <div className="mt-3 flex shrink-0 items-center justify-between gap-6 border-t border-slate-200 pt-2.5 text-[11px] text-slate-500">
           <div className="min-w-0">{footer}</div>
           <span className="shrink-0 font-mono">
-            {String(no).padStart(2, "0")} / {total}
+            {pad(no)} / {total}
           </span>
         </div>
       </div>
@@ -84,130 +69,203 @@ function Frame({
   );
 }
 
-function Heading({ children }: { children: React.ReactNode }) {
+/** 구역 제목 — `aside`는 오른쪽 끝(범례·링크) */
+function Heading({
+  tone,
+  aside,
+  children,
+}: {
+  tone: Tone;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <p className="mb-2 text-[12px] font-bold text-[#b6f4f7]">{children}</p>
+    <div className="mb-2 flex items-center justify-between gap-3">
+      <p
+        className="flex items-center gap-2 text-[13px] font-bold"
+        style={{ color: tone.main }}
+      >
+        <span
+          className="h-3.5 w-[3px] rounded-full"
+          style={{ background: tone.main }}
+        />
+        {children}
+      </p>
+      {aside ? (
+        <div className="flex items-center gap-3 text-[10.5px] text-slate-500">
+          {aside}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
-function Bullets({ items, size = 12.5 }: { items: string[]; size?: number }) {
-  return (
-    <ul
-      className="flex flex-col gap-1.5 leading-[1.55] break-keep text-white/90"
-      style={{ fontSize: size }}
-    >
-      {items.map((t) => (
-        <li key={t} className="flex gap-2">
-          <span className="mt-[0.6em] size-1 shrink-0 rounded-full bg-[#b6f4f7]" />
-          <span>{t}</span>
-        </li>
-      ))}
-    </ul>
-  );
+/** 주력 기술은 묶음 색, 나머지는 회색 칩 */
+function chipStyle(on: boolean | undefined, tone: Tone) {
+  return on
+    ? {
+        className: "font-semibold",
+        style: {
+          background: tone.tint,
+          borderColor: tone.line,
+          color: tone.main,
+        },
+      }
+    : { className: "border-slate-200 bg-slate-100 text-slate-600" };
 }
 
 function Chips({
   items,
+  tone,
   core,
-  small,
 }: {
   items: string[];
+  tone: Tone;
   core?: Set<string>;
-  /** 1장 보유 기술처럼 칩이 많을 때 */
-  small?: boolean;
 }) {
   return (
-    <div className={`flex flex-wrap ${small ? "gap-[3px]" : "gap-1"}`}>
-      {items.map((s) => (
-        <span
-          key={s}
-          className={`rounded-full border py-px leading-[1.6] ${small ? "px-1.5 text-[10px]" : "px-2 text-[10.5px]"} ${
-            core?.has(s)
-              ? "border-white/60 bg-white/25 font-semibold text-white"
-              : "border-white/25 bg-white/8 text-white/90"
-          }`}
-        >
-          {s}
-        </span>
-      ))}
+    <div className="flex flex-wrap gap-1">
+      {items.map((s) => {
+        const c = chipStyle(core?.has(s), tone);
+        return (
+          <span
+            key={s}
+            className={`rounded border px-1.5 py-px text-[10.5px] leading-[1.6] ${c.className}`}
+            style={c.style}
+          >
+            {s}
+          </span>
+        );
+      })}
     </div>
   );
 }
 
 /* ───────── 1장 — 자기소개 · 기본 이력 · 보유 기술 ───────── */
 
-/** 경력·수상만 최신순 — 학력·교육·자격은 위 4칸에 있다 */
-const CAREER_LINES = TIMELINE.filter(
-  (t) => t.kind === "work" || t.kind === "award",
-).sort((a, b) => b.date.slice(0, 7).localeCompare(a.date.slice(0, 7)));
+/** 경력·수상을 따로, 각각 최신순 — 학력·교육·자격은 위 4칸에 있다 */
+const linesOf = (kind: keyof typeof KIND_TONE) =>
+  TIMELINE.filter((t) => t.kind === kind).sort((a, b) =>
+    b.date.slice(0, 7).localeCompare(a.date.slice(0, 7)),
+  );
 
 export function IntroSlide({ deck }: { deck: Deck }) {
+  const tone = BASE;
   return (
     <Frame
       no={1}
       total={deck.total}
+      tone={tone}
       footer={
         <span className="font-mono">
-          {PROFILE.email} · {PROFILE.github.replace(/^https?:\/\//, "")} ·{" "}
-          {PROFILE.blog.replace(/^https?:\/\//, "")} ·{" "}
-          <a href={PROFILE.site}>{SITE}</a>
+          {PROFILE.email} · {host(PROFILE.github)} · {host(PROFILE.blog)} ·{" "}
+          <a href={PROFILE.site} style={{ color: tone.main }}>
+            {SITE}
+          </a>
         </span>
       }
     >
       <div className="flex gap-8">
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[12px] font-semibold text-[#b6f4f7]">
-            {PROFILE.handle}.
-          </p>
-          <p className="mt-2 text-[14px] font-medium text-white/90">
+          <p className="text-[14px] font-semibold text-slate-600">
             {PROFILE.name} · {PROFILE.role}
           </p>
-          <h1 className="mt-1 text-[32px] leading-[1.2] font-bold tracking-tight break-keep whitespace-pre-line">
+          <h1 className="mt-1.5 text-[32px] leading-[1.22] font-bold tracking-tight break-keep whitespace-pre-line text-slate-900">
             {PROFILE.headline}
           </h1>
-          <p className="mt-3 text-[13px] leading-[1.65] break-keep text-white/90">
+          <p className="mt-3 text-[13.5px] leading-[1.65] break-keep text-slate-600">
             {PROFILE.intro}
           </p>
         </div>
-        <dl className="grid w-[330px] shrink-0 grid-cols-2 gap-2 self-start">
+        <dl className="grid w-[340px] shrink-0 grid-cols-2 gap-2 self-start">
           {PROFILE.facts.map((f) => (
-            <div key={f.label} className={`${card} px-3 py-2`}>
-              <dt className="text-[10.5px] text-white/85">{f.label}</dt>
-              <dd className="mt-0.5 text-[12.5px] leading-snug font-semibold break-keep">
+            <div
+              key={f.label}
+              className="rounded-lg border px-3 py-2"
+              style={{ background: tone.tint, borderColor: tone.line }}
+            >
+              <dt className="text-[10.5px] font-semibold text-slate-500">
+                {f.label}
+              </dt>
+              <dd className="mt-0.5 text-[13px] leading-snug font-bold break-keep text-slate-900">
                 {f.value}
               </dd>
-              <dd className="text-[10.5px] text-white/85">{f.note}</dd>
+              <dd className="text-[10.5px] text-slate-500">{f.note}</dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div className="mt-4 grid min-h-0 flex-1 grid-cols-2 gap-3">
-        <section className={`${card} px-4 py-3.5`}>
-          <Heading>경력 · 수상</Heading>
-          <ul className="flex flex-col gap-1 text-[11.5px] leading-snug">
-            {CAREER_LINES.map((t) => (
-              <li key={t.date + t.title} className="flex gap-3">
-                <span className="w-[82px] shrink-0 font-mono text-[10.5px] whitespace-nowrap text-white/85">
-                  {t.date}
+      <div className="mt-4 grid min-h-0 flex-1 grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-7">
+        <div className="flex flex-col gap-2.5">
+          {(["work", "award"] as const).map((kind) => (
+            <section key={kind}>
+              <Heading tone={{ ...tone, main: KIND_TONE[kind].main }}>
+                {KIND_TONE[kind].label}
+              </Heading>
+              <ul className="flex flex-col">
+                {linesOf(kind).map((t) => (
+                  <li
+                    key={t.date + t.title}
+                    className={`grid gap-2 border-t border-slate-100 py-[2px] ${
+                      kind === "work"
+                        ? "grid-cols-[142px_minmax(0,1fr)]"
+                        : "grid-cols-[48px_minmax(0,1fr)]"
+                    }`}
+                  >
+                    <span className="text-[10px] leading-[1.8] whitespace-nowrap text-slate-500 tabular-nums">
+                      {withDuration(t.date)}
+                    </span>
+                    <span className="text-[11.5px] leading-snug break-keep">
+                      <span className="font-medium text-slate-900">
+                        {t.title}
+                      </span>
+                      <span className="text-[10.5px] text-slate-500">
+                        {" "}
+                        · {t.org}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <section>
+          <Heading
+            tone={tone}
+            aside={[true, false].map((on) => {
+              const c = chipStyle(on, tone);
+              return (
+                <span key={String(on)} className="flex items-center gap-1">
+                  <span
+                    className={`size-2.5 rounded-sm border ${c.className}`}
+                    style={c.style}
+                  />
+                  {on ? "주력 기술" : "활용 가능"}
                 </span>
-                <span className="min-w-0 break-keep">
-                  {t.title}
-                  <span className="text-white/80"> · {t.org}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className={`${card} px-4 py-3.5`}>
-          <Heading>보유 기술</Heading>
-          <div className="flex flex-col gap-1.5">
+              );
+            })}
+          >
+            보유 기술
+          </Heading>
+          <div className="flex flex-col">
             {SKILLS.map((s) => (
-              <div key={s.group} className="flex gap-3">
-                <span className="w-[58px] shrink-0 pt-0.5 font-mono text-[10px] text-white/85 uppercase">
+              <div
+                key={s.group}
+                className="grid grid-cols-[62px_minmax(0,1fr)] gap-2 border-t border-slate-100 py-1"
+              >
+                <span className="pt-0.5 font-mono text-[10px] font-semibold text-slate-500 uppercase">
                   {s.group}
                 </span>
-                <Chips items={s.items} core={CORE_SKILLS} small />
+                <Chips
+                  items={[...s.items].sort(
+                    (a, b) =>
+                      Number(CORE_SKILLS.has(b)) - Number(CORE_SKILLS.has(a)),
+                  )}
+                  tone={tone}
+                  core={CORE_SKILLS}
+                />
               </div>
             ))}
           </div>
@@ -219,271 +277,420 @@ export function IntroSlide({ deck }: { deck: Deck }) {
 
 /* ───────── 2~11장 — 실무 사례(성과 위주) ───────── */
 
-function MetricCard({ m, big }: { m: DeckMetric; big?: boolean }) {
+/** 성과 수치 — 상자 없이 한 줄에, 세로 선으로만 나눈다 */
+function MetricRow({ items, tone }: { items: DeckMetric[]; tone: Tone }) {
   return (
-    <div className={`${card} flex flex-col px-4 py-3`}>
-      {m.kicker ? (
-        <span className="mb-0.5 text-[10.5px] font-semibold text-[#b6f4f7]">
-          {m.kicker}
-        </span>
-      ) : null}
-      <span className="text-[12.5px] leading-snug break-keep text-white/90">
-        {m.label}
-      </span>
-      <span className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1.5">
-        {m.before ? (
-          <>
-            <span className="text-[16px] text-white/85">{m.before}</span>
-            <span className="text-[14px] text-white/85">→</span>
-          </>
-        ) : null}
-        <span
-          className={`font-bold tracking-tight ${big ? "text-[38px]" : "text-[28px]"}`}
-          style={{ color: SAND }}
-        >
-          {m.after}
-        </span>
-      </span>
-      {m.note ? (
-        <span className="mt-0.5 text-[11px] leading-snug break-keep text-white/90">
-          {m.note}
-        </span>
-      ) : null}
+    <div
+      className="grid divide-x divide-slate-200"
+      style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+    >
+      {items.map((m) => (
+        <div key={m.label} className="px-4 first:pl-0">
+          <p className="text-[11.5px] leading-snug break-keep text-slate-500">
+            {m.kicker ? `${m.kicker} · ` : ""}
+            {m.label}
+          </p>
+          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5">
+            {m.before ? (
+              <>
+                <span className="text-[14px] text-slate-400">{m.before}</span>
+                <span className="text-[12px] text-slate-400">→</span>
+              </>
+            ) : null}
+            <span
+              className="text-[24px] leading-tight font-extrabold tracking-tight"
+              style={{ color: tone.main }}
+            >
+              {m.after}
+            </span>
+          </p>
+          {m.note ? (
+            <p className="text-[10.5px] leading-snug break-keep text-slate-400">
+              {m.note}
+            </p>
+          ) : null}
+        </div>
+      ))}
     </div>
   );
 }
 
-function OutcomeCard({ text, big }: { text: string; big?: boolean }) {
+/** 문제·해결·결과 — 왼쪽 라벨, 오른쪽 내용 */
+function Part({
+  label,
+  items,
+  size,
+  tone,
+  strong,
+}: {
+  label: string;
+  items: string[];
+  size: number;
+  tone: Tone;
+  /** 결과 — 굵게 */
+  strong?: boolean;
+}) {
   return (
-    <div className={`${card} flex items-start gap-2.5 px-4 py-3.5`}>
-      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#ffe6b0] text-[#06718a]">
-        <Check className="size-3.5" strokeWidth={3} />
-      </span>
+    <div className="grid grid-cols-[38px_minmax(0,1fr)] gap-2.5">
       <span
-        className={`leading-snug font-semibold break-keep ${big ? "text-[17px]" : "text-[14.5px]"}`}
+        className="text-[12.5px] leading-[1.75] font-bold"
+        style={{ color: tone.main }}
       >
-        {text}
+        {label}
       </span>
+      <ul
+        className="flex flex-col gap-1 leading-[1.6] break-keep text-slate-700"
+        style={{ fontSize: size }}
+      >
+        {items.map((t) => (
+          <li key={t} className="flex gap-2">
+            <span className="mt-[0.7em] size-1 shrink-0 rounded-full bg-slate-400" />
+            <span
+              className={strong ? "font-semibold text-slate-900" : undefined}
+            >
+              {t}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-/** 실제 화면 캡처 — 흰 바탕 위에 원본 비율 그대로 */
-function Capture({ shot }: { shot: Shot }) {
+/* ───────── 사례 그림 — 장마다 하나, 상자 없이 ───────── */
+
+function FigureTitle({ children }: { children: React.ReactNode }) {
   return (
-    <figure className="flex min-h-0 flex-col gap-1.5">
-      <div className="overflow-hidden rounded-lg border border-white/50 bg-white [box-shadow:0_8px_24px_-10px_rgba(0,40,50,0.6)]">
-        <img src={shot.src} alt={shot.alt} className="block h-auto w-full" />
-      </div>
-      {shot.caption ? (
-        <figcaption className="text-[11px] leading-snug break-keep text-white/90">
-          {shot.caption}
-        </figcaption>
-      ) : null}
-    </figure>
+    <p className="mb-2 text-[11.5px] leading-snug font-bold break-keep text-slate-500">
+      {children}
+    </p>
   );
+}
+
+function Numbered({
+  items,
+  tone,
+}: {
+  items: { head: string; body?: string }[];
+  tone: Tone;
+}) {
+  return (
+    <ol className="flex flex-col gap-1.5">
+      {items.map((it, i) => (
+        <li
+          key={it.head}
+          className="grid grid-cols-[16px_minmax(0,1fr)] gap-1.5 text-[11.5px] leading-snug break-keep"
+        >
+          <span className="font-mono font-bold" style={{ color: tone.main }}>
+            {i + 1}
+          </span>
+          <span className="text-slate-600">
+            <b className="font-semibold text-slate-900">{it.head}</b>
+            {it.body ? <> — {it.body}</> : null}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Figure({ f, tone }: { f: DeckFigure; tone: Tone }) {
+  switch (f.kind) {
+    case "svg":
+      return (
+        <>
+          <FigureTitle>{FIGURE_TITLES[f.id]}</FigureTitle>
+          <div
+            style={
+              {
+                "--fig-accent": tone.main,
+                "--fig-tint": tone.tint,
+              } as React.CSSProperties
+            }
+          >
+            <LightFigure id={f.id} />
+          </div>
+        </>
+      );
+    case "shot":
+      return (
+        <figure className="flex flex-col gap-1.5">
+          <img
+            src={f.shot.src}
+            alt={f.shot.alt}
+            className="block h-auto w-full rounded border border-slate-200"
+          />
+          {f.shot.caption ? (
+            <figcaption className="text-[10.5px] leading-snug break-keep text-slate-500">
+              {f.shot.caption}
+            </figcaption>
+          ) : null}
+        </figure>
+      );
+    case "flow":
+      return (
+        <>
+          <FigureTitle>{f.flow.title}</FigureTitle>
+          <Numbered
+            tone={tone}
+            items={f.flow.steps.map((s) => ({ head: s.label, body: s.sub }))}
+          />
+        </>
+      );
+    case "steps":
+      return (
+        <>
+          <FigureTitle>{f.title}</FigureTitle>
+          <Numbered
+            tone={tone}
+            items={f.steps.map((s) => ({ head: s.who, body: s.text }))}
+          />
+        </>
+      );
+    case "compare":
+      return (
+        <div className="flex flex-col gap-3">
+          {[
+            { side: f.compare.before, after: false },
+            { side: f.compare.after, after: true },
+          ].map(({ side, after }) => (
+            <div key={side.title}>
+              <FigureTitle>
+                <span style={after ? { color: tone.main } : undefined}>
+                  {side.title}
+                </span>
+              </FigureTitle>
+              <ul className="-mt-1 flex flex-col gap-1 text-[11.5px] leading-snug break-keep text-slate-700">
+                {side.items.map((t) => (
+                  <li key={t} className="flex gap-1.5">
+                    <span className="text-slate-400">{after ? "→" : "·"}</span>
+                    <span className={after ? "text-slate-900" : undefined}>
+                      {t}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    case "tiles":
+      return (
+        <>
+          <FigureTitle>한 장 통째로 → 화면에 걸친 타일만</FigureTitle>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { tiled: false, label: "원본 이미지 한 장" },
+              { tiled: true, label: "256px XYZ 타일" },
+            ].map((x) => (
+              <figure
+                key={x.label}
+                className="flex flex-col items-center gap-1"
+              >
+                <TileGrid tiled={x.tiled} className="h-[120px] w-auto" />
+                <figcaption className="text-center text-[10.5px] text-slate-600">
+                  {x.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-1.5 text-[10px] text-slate-400">
+            흰 사각형이 화면 영역입니다. 칸 수는 설명용입니다.
+          </p>
+        </>
+      );
+  }
 }
 
 export function ProjectSlide({ p, total }: { p: DeckProject; total: number }) {
-  // 수치가 있으면 수치 카드, 없으면 결과 문장을 카드로 — 카드가 1장뿐이면 왼쪽 열에 크게 둔다
-  const cards = p.metrics.length
-    ? p.metrics.map((m) => <MetricCard key={m.label} m={m} />)
-    : p.outcomes.map((o) => <OutcomeCard key={o} text={o} />);
-  const rest = p.metrics.length ? p.outcomes : [];
-  const single = cards.length <= 1;
-  // 글이 적은 장은 본문을 키워 빈 곳을 줄인다
-  const chars = [...p.problem, ...p.actions, ...rest].join("").length;
-  const size = p.shot ? 13 : chars < 200 ? 15 : chars < 340 ? 14 : 13;
-  const capture = p.shot ? <Capture shot={p.shot} /> : null;
-
-  const problem = (
-    <section>
-      <Heading>문제</Heading>
-      <Bullets items={p.problem} size={size} />
-    </section>
-  );
-  const actions = (
-    <section>
-      <Heading>한 일</Heading>
-      <Bullets items={p.actions} size={size} />
-    </section>
-  );
-  const results = rest.length ? (
-    <section>
-      <Heading>결과</Heading>
-      <Bullets items={rest} size={size} />
-    </section>
-  ) : null;
+  const tone = TONES[p.groupId] ?? BASE;
+  // 수치 카드에 담기지 않은 결과(수치가 없는 사례는 결과 전부)
+  const results = p.outcomes;
+  const chars = [...p.problem, ...p.actions, ...results].join("").length;
+  const size = chars < 200 ? 13.5 : chars < 340 ? 13 : 12.5;
+  const meta = [
+    p.groupCount > 1 ? `${p.groupPos}/${p.groupCount}` : null,
+    p.focus,
+    withDuration(p.period),
+  ].filter(Boolean);
 
   return (
     <Frame
       no={p.no}
       total={total}
+      tone={tone}
       footer={
-        <div className="flex items-center gap-3">
-          <Chips items={p.stack} />
+        <span>
+          {p.stack.join(" · ")} ·{" "}
           <a
             href={`${PROFILE.site}/slides/${p.id}`}
-            className="shrink-0 font-mono text-white/90"
+            className="font-mono"
+            style={{ color: tone.main }}
           >
-            자세히 · {SITE}/slides/{p.id}
+            자세히 {SITE}/slides/{p.id}
           </a>
-        </div>
+        </span>
       }
     >
-      <div className="flex items-center justify-between gap-4 text-[12px]">
-        <span className="text-white/85">
-          <span
-            className="mr-2 font-mono text-[13px] font-bold"
-            style={{ color: SAND }}
-          >
-            {String(p.no).padStart(2, "0")}
-          </span>
-          {p.group}
-          {p.period ? (
-            <span className="font-mono text-white/85"> · {p.period}</span>
-          ) : null}
-        </span>
-        <span className="rounded-full border border-white/40 bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">
-          {p.focus}
-        </span>
-      </div>
-      <h2 className="mt-2 text-[26px] leading-[1.3] font-bold tracking-tight break-keep">
+      <p className="text-[12px]">
+        <b style={{ color: tone.main }}>{p.group}</b>
+        <span className="text-slate-500"> · {meta.join(" · ")}</span>
+      </p>
+      <h2 className="mt-1.5 text-[24px] leading-[1.3] font-bold tracking-tight break-keep text-slate-900">
         {p.title}
       </h2>
-      <p className="mt-1.5 text-[14px] leading-[1.6] break-keep text-white/90">
+      <p className="mt-1 text-[13px] leading-[1.55] break-keep text-slate-600">
         {p.summary}
       </p>
 
-      {single ? (
-        <div className="mt-4 grid min-h-0 flex-1 grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-6">
-          <div className="flex flex-col gap-4">
-            {p.metrics.length ? (
-              <MetricCard m={p.metrics[0]} big />
-            ) : p.outcomes[0] ? (
-              <OutcomeCard text={p.outcomes[0]} big />
-            ) : null}
-            {capture ?? problem}
-          </div>
-          <div className="flex flex-col gap-4">
-            {capture ? problem : null}
-            {actions}
-            {results}
-          </div>
+      {p.metrics.length ? (
+        <div className="mt-4">
+          <MetricRow items={p.metrics} tone={tone} />
         </div>
-      ) : (
-        <>
-          <div
-            className="mt-4 grid gap-3"
-            style={{
-              gridTemplateColumns: `repeat(${cards.length}, minmax(0, 1fr))`,
-            }}
-          >
-            {cards}
+      ) : null}
+
+      <div className="mt-4 flex min-h-0 flex-1 gap-8 border-t border-slate-200 pt-3.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <Part label="문제" items={p.problem} size={size} tone={tone} />
+          <Part label="해결" items={p.actions} size={size} tone={tone} />
+          {results.length ? (
+            <Part label="결과" items={results} size={size} tone={tone} strong />
+          ) : null}
+        </div>
+        {p.figure ? (
+          <div className="w-[330px] shrink-0 border-l border-slate-200 pl-6">
+            <Figure f={p.figure} tone={tone} />
           </div>
-          {capture ? (
-            <div className="mt-4 grid min-h-0 flex-1 grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-6">
-              {capture}
-              <div className="flex flex-col gap-3">
-                {problem}
-                {actions}
-                {results}
-              </div>
-            </div>
-          ) : (
-            <div className="mt-4 grid min-h-0 flex-1 grid-cols-2 gap-6">
-              <div className="flex flex-col gap-3">
-                {problem}
-                {results}
-              </div>
-              {actions}
-            </div>
-          )}
-        </>
-      )}
+        ) : null}
+      </div>
     </Frame>
   );
 }
 
-/* ───────── 마지막 장 — 커뮤니티 운영 · 토이 프로젝트 ───────── */
+/* ───────── 마지막 장 — 커뮤니티 운영 · 대표 토이 프로젝트 · 링크 ───────── */
 
 export function ExtrasSlide({ deck }: { deck: Deck }) {
+  const tone = BASE;
+  const links = [
+    {
+      label: "GitHub",
+      href: PROFILE.github,
+      icon: <GithubIcon className="size-4" />,
+    },
+    { label: "기술 블로그", href: PROFILE.blog, icon: null },
+  ];
   return (
     <Frame
       no={deck.total}
       total={deck.total}
+      tone={tone}
       footer={
         <span>
           프로젝트별 상세 슬라이드와 인터랙션 기록 ·{" "}
-          <a href={PROFILE.site} className="font-mono">
+          <a
+            href={PROFILE.site}
+            className="font-mono"
+            style={{ color: tone.main }}
+          >
             {SITE}
           </a>
         </span>
       }
     >
-      <div className="flex items-baseline gap-3">
-        <span
-          className="font-mono text-[13px] font-bold"
-          style={{ color: SAND }}
-        >
-          {String(deck.total).padStart(2, "0")}
-        </span>
-        <h2 className="text-[24px] font-bold tracking-tight">기타 활동</h2>
-      </div>
-      <div className="mt-4 grid min-h-0 flex-1 grid-cols-[300px_minmax(0,1fr)] gap-5">
-        <section className="flex flex-col">
-          <Heading>커뮤니티 운영</Heading>
-          <div className="flex flex-col gap-2">
+      <h2 className="text-[24px] leading-[1.3] font-bold tracking-tight text-slate-900">
+        기타 활동
+      </h2>
+      <div className="mt-4 grid min-h-0 flex-1 grid-cols-[300px_minmax(0,1fr)] gap-10">
+        <section>
+          <Heading tone={tone}>커뮤니티 운영</Heading>
+          <ul className="flex flex-col">
             {COMMUNITY.map((c) => (
-              <div key={c.name} className={`${card} px-3.5 py-2.5`}>
+              <li key={c.name} className="border-t border-slate-200 py-2.5">
                 <div className="flex items-center gap-2.5">
                   {c.icon ? (
                     <img
                       src={c.icon.src}
                       alt=""
-                      className="size-7 shrink-0 rounded-md bg-white object-contain"
+                      className="size-7 shrink-0 rounded-md border border-slate-200 object-contain"
                     />
                   ) : null}
                   <div className="min-w-0">
-                    <p className="text-[12.5px] leading-snug font-semibold break-keep">
+                    <p className="text-[12.5px] leading-snug font-bold break-keep text-slate-900">
                       {c.name}
                     </p>
-                    <p className="font-mono text-[10px] text-white/85">
-                      {c.period}
+                    <p className="font-mono text-[10px] text-slate-500">
+                      {withDuration(c.period)}
                     </p>
                   </div>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-[1.55] break-keep text-white/90">
+                <p className="mt-1 text-[11px] leading-[1.55] break-keep text-slate-600">
                   {c.points[0]}
                 </p>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="flex min-w-0 flex-col">
-          <Heading>토이 프로젝트 · feat. 바이브코딩</Heading>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-            {deck.toys.map((t) => (
-              <li key={t.path} className="flex gap-2.5">
-                {t.thumbnail ? (
-                  <img
-                    src={t.thumbnail}
-                    alt=""
-                    className="size-12 shrink-0 rounded-lg border border-white/40 object-cover"
-                  />
-                ) : null}
-                <div className="min-w-0">
-                  <p className="text-[12px] leading-snug font-semibold">
-                    {t.title}
-                  </p>
-                  <p className="text-[10.5px] leading-[1.5] break-keep text-white/85">
-                    {t.summary}
-                  </p>
-                </div>
               </li>
             ))}
           </ul>
         </section>
+
+        <div className="flex min-w-0 flex-col">
+          <section>
+            <Heading tone={tone} aside={<span>feat. 바이브코딩</span>}>
+              토이 프로젝트
+            </Heading>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-200 pt-3">
+              {deck.toys.map((t) => (
+                <li key={t.path} className="flex gap-3">
+                  {t.thumbnail ? (
+                    <img
+                      src={t.thumbnail}
+                      alt=""
+                      className="size-16 shrink-0 rounded-lg border border-slate-200 object-cover"
+                    />
+                  ) : null}
+                  <div className="min-w-0">
+                    <p className="text-[13px] leading-snug font-bold text-slate-900">
+                      {t.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.5] break-keep text-slate-600">
+                      {t.summary}
+                    </p>
+                    <a
+                      href={`${PROFILE.services}${t.path}`}
+                      className="mt-0.5 block font-mono text-[10px] leading-snug break-all"
+                      style={{ color: tone.main }}
+                    >
+                      {host(PROFILE.services)}
+                      {t.path}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt-auto">
+            <Heading tone={tone}>링크</Heading>
+            <ul className="flex flex-col border-t border-slate-200 pt-2">
+              {links.map((l) => (
+                <li
+                  key={l.href}
+                  className="grid grid-cols-[90px_minmax(0,1fr)] items-center gap-2 py-1 text-[12.5px]"
+                >
+                  <span className="flex items-center gap-1.5 font-semibold text-slate-900">
+                    {l.icon}
+                    {l.label}
+                  </span>
+                  <a
+                    href={l.href}
+                    className="font-mono"
+                    style={{ color: tone.main }}
+                  >
+                    {host(l.href)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </div>
     </Frame>
   );

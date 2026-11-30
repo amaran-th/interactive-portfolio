@@ -28,6 +28,7 @@ import {
 import ProjectAccordion from "./_home/ProjectAccordion";
 import ProjectSlides from "./_home/ProjectSlides";
 import { PROJECTS, getProject, type Project } from "./_home/projects";
+import { withDuration } from "./_home/period";
 import ToyGrid from "./_home/ToyGrid";
 import { Section, SiteFooter } from "./_home/ui";
 import { works as allWorks } from "./(portfolio)/playground/_sections/Works/data";
@@ -187,13 +188,13 @@ export default async function Home() {
               {
                 href: "/interaction-lab",
                 label: "Interaction Lab",
-                desc: "사용자 피드백으로 고친 UX 기록",
+                desc: "사용자 피드백 기반 UX 개선 일지",
                 icon: FlaskConical,
               },
               {
                 href: "/engineering-note",
                 label: "Engineering Note",
-                desc: "기술 문제를 실험으로 확인한 기록",
+                desc: "비교 실험 기반 기술 연구 일지",
                 icon: NotebookPen,
               },
             ].map(({ href, label, desc, icon: Icon }) => (
@@ -239,7 +240,8 @@ function WorkGroup({ g }: { g: ProjectGroup }) {
         </div>
         <div className="min-w-0">
           <p className="text-xs text-gray-500">
-            {g.tag} · <span className="font-mono">{g.period}</span>
+            {g.tag} ·{" "}
+            <span className="font-mono">{withDuration(g.period)}</span>
           </p>
           <h3 className="text-lg font-bold tracking-tight break-keep sm:text-xl">
             {g.title}

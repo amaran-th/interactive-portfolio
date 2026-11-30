@@ -9,6 +9,7 @@ import {
   type Shot,
   type VisualId,
 } from "./data";
+import { withDuration } from "./period";
 
 /** 메인 카드·상세 페이지가 함께 쓰는 프로젝트 모양 */
 export type Project = {
@@ -51,7 +52,7 @@ export const PROJECTS: Project[] = [
     title: c.title,
     kicker: c.kicker,
     focus: c.focus,
-    period: c.period,
+    period: withDuration(c.period),
     summary: c.summary,
     stack: c.stack,
     highlight: highlightOf(c.id),
@@ -70,7 +71,7 @@ export const PROJECTS: Project[] = [
     id: p.id,
     group: "team",
     title: p.name,
-    kicker: p.where,
+    kicker: withDuration(p.where),
     role: p.role,
     summary: p.desc,
     stack: p.stack,

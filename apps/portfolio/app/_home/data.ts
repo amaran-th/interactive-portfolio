@@ -13,11 +13,13 @@ export const PROFILE = {
   blog: "https://amaran-th.vercel.app",
   /** 이 포트폴리오 사이트 — PDF 포트폴리오 쪽 아래에 적는다 */
   site: "https://amaranth-portfolio.vercel.app",
+  /** 토이 프로젝트 서비스 — PDF에 적는 공개 주소(로컬 환경 변수와 상관없이) */
+  services: "https://amaranth-project.vercel.app",
   facts: [
     { label: "경력", value: "1년 7개월", note: "+ 인턴 6개월" },
     {
-      label: "학력",
-      value: "부산대 정보컴퓨터공학부 학사 졸업",
+      label: "최종학력",
+      value: "부산대학교 정보컴퓨터공학부 학사",
       note: "학점 4.11 / 4.5",
     },
     { label: "교육", value: "우아한테크코스 5기", note: "백엔드 과정 수료" },
@@ -131,8 +133,8 @@ export const METRICS: Metric[] = [
     case: "gis-overlay",
   },
   {
-    label: "GPU 없는 디바이스 · 지도 확대",
-    context: "확대 중 지연 반영",
+    label: "GPU 없는 디바이스 · 지도 확대 동작 중",
+    context: "확대 동작 중엔 늘려 보여 주고 멈춘 뒤 반영",
     before: { value: 20, text: "약 20fps" },
     after: { value: 59, text: "약 59fps" },
     higherIsBetter: true,
@@ -210,7 +212,7 @@ export const TIMELINE: TimelineItem[] = [
     note: "노인복지시설 안전사고 실시간 모니터링 플랫폼",
   },
   {
-    date: "2024.09",
+    date: "2024.09 – 2025.02",
     title: "웹 프론트엔드 개발자 인턴(현장실습)",
     ref: "g-refinery",
     org: "주식회사 비멕스",
@@ -218,8 +220,8 @@ export const TIMELINE: TimelineItem[] = [
     note: "정유 공정 작업 관리 플랫폼 SI 유지보수",
   },
   {
-    date: "2025.03",
-    title: "웹 프론트엔드 개발자 입사",
+    date: "2025.03 – 2026.09",
+    title: "웹 프론트엔드 개발자",
     ref: "projects",
     org: "주식회사 비멕스",
     kind: "work",
@@ -230,12 +232,6 @@ export const TIMELINE: TimelineItem[] = [
     title: "정보컴퓨터공학부 학사 졸업 · 학점 4.11 / 4.5",
     org: "부산대학교",
     kind: "edu",
-  },
-  {
-    date: "2026.09",
-    title: "퇴사 · 총 경력 1년 7개월",
-    org: "주식회사 비멕스",
-    kind: "work",
   },
   {
     date: "2026.10",
@@ -255,7 +251,16 @@ export type VisualId = "gps" | "gis" | "swagger" | "agent";
  */
 /** 어두운 장에 그리는 기존 도식 */
 export type DiagramId =
-  "gps" | "gis-tiles" | "gis-lod" | "gis-georef" | "swagger" | "agent";
+  "gps" | "gis-tiles" | "gis-georef" | "swagger" | "agent";
+
+/** 밝은 설명 도식(`slides/figures.tsx`의 `LightFigure`) — 사이트 장과 PDF 덱이 함께 쓴다 */
+export type FigureId =
+  | "doore-erd"
+  | "gis-lod"
+  | "gis-raster"
+  | "gis-georef"
+  | "agent-arch"
+  | "refactor-inject";
 
 export type Section = {
   title: string;
@@ -283,7 +288,7 @@ export type Section = {
     after: { title: string; items: string[] };
   };
   shots?: Shot[];
-  figure?: "doore-erd";
+  figure?: FigureId;
   /** 단계 흐름: 누가(무엇이) → 무엇을 */
   steps?: { who: string; text: string }[];
   rows?: { label: string; items: string | string[] }[];
@@ -320,6 +325,8 @@ export type CaseStudy = {
   posts?: PostLink[];
   images?: Shot[];
   visual?: VisualId;
+  /** PDF 포트폴리오 사례 장 오른쪽 그림 — 없으면 덱이 캡처·도식 가운데서 고른다(`caseFigure`) */
+  figure?: FigureId;
   /** 있으면 story 대신 이 장 구성으로 슬라이드를 만든다 */
   sections?: Section[];
 };
@@ -733,14 +740,15 @@ export const CASES: CaseStudy[] = [
       },
       {
         label: "개요 LOD",
-        title: "개요 화면은 개수 자체를 줄이기",
+        title: "멀리 볼 때는 대표 지점만 그리기",
         problem:
-          "줌아웃한 개요 화면에서는 마커가 모두 화면 안에 있어 화면 밖 계산 생략이 소용없었습니다. 오버레이를 모두 끄면 13.5fps로, 오버레이가 비용의 약 40%를 차지했습니다.",
+          "줌을 낮춘 개요 화면에서는 파노라마 촬영 지점 마커 약 1,350개가 모두 화면 안에 들어와 화면 밖 계산 생략이 소용없었고, 마커 등 오버레이가 비용의 약 40%를 차지했습니다.",
+        figure: "gis-lod",
         rows: [
           {
             label: "규칙",
             items:
-              "저줌에서는 화면 약 44px 격자당 지점 하나만 남기고, 줌 18 이상은 전부 표시",
+              "줌 18 미만에서는 화면 약 44px 칸마다 지점 하나만 남기고, 줌 18 이상은 전부 표시",
           },
           {
             label: "예외",
@@ -749,11 +757,10 @@ export const CASES: CaseStudy[] = [
           {
             label: "결과",
             items:
-              "GPU 없는 환경의 개요 화면 이동 8.2fps → 12.8fps로, 오버레이를 모두 끈 상한(13.5fps)에 근접",
+              "줌 16에서 1,350개 → 101개. GPU 없는 환경의 개요 화면 이동 8.2fps → 12.8fps로, 오버레이를 모두 끈 상한(13.5fps)에 근접",
           },
         ],
       },
-      { title: "도식", label: "도식 · LOD", diagram: "gis-lod" },
       {
         label: "돌아보기",
         title: "빗나간 가설과 남은 과제",
@@ -787,7 +794,8 @@ export const CASES: CaseStudy[] = [
       "마커 레이어가 지도 이동 중 프레임마다 모든 마커를 다시 계산해, 마커가 늘수록 지도를 끌 때 화면이 끊겼습니다.",
     decision: [
       "화면 밖 마커는 계산만 건너뛰고, 단순 이동은 컨테이너째 옮겼습니다.",
-      "지도 이동마다 일어나던 강제 리플로우를 없애고, 개요 화면에는 LOD를 적용했습니다.",
+      "지도 이동마다 일어나던 강제 리플로우를 없앴습니다.",
+      "멀리 본 개요 화면에서는 파노라마 지점 마커 1,350개 가운데 칸마다 대표 하나만 남겨 101개만 그렸습니다(LOD).",
     ],
     result: [
       "마커 2만 개 지도 이동 0.8fps → 11.3fps",
@@ -810,7 +818,7 @@ export const CASES: CaseStudy[] = [
             note: "메인 스레드 기준으로는 58.8fps",
             bad: true,
           },
-          { label: "확대하는 동안", after: "약 20fps", bad: true },
+          { label: "지도 확대 동작 중", after: "약 20fps", bad: true },
           {
             label: "회전된 화면(-60°) 이동",
             after: "14.5fps",
@@ -823,6 +831,33 @@ export const CASES: CaseStudy[] = [
             label: "측정",
             items:
               "메인 스레드 기준으로는 문제없어 보여, 실제로 화면에 그려진 프레임 수를 다시 재 병목을 그리기 단계로 좁힘",
+          },
+        ],
+      },
+      {
+        label: "벡터·래스터",
+        title: "기기가 그리는 지도와 서버가 그려 둔 지도",
+        figure: "gis-raster",
+        rows: [
+          {
+            label: "벡터 지도",
+            items:
+              "도로·건물 모양 데이터를 받아 기기가 직접 그림. GPU가 없으면 그리기까지 CPU가 맡아, 끌거나 확대할 때 느려짐",
+          },
+          {
+            label: "래스터 지도",
+            items:
+              "서버가 미리 그려 둔 이미지 타일을 받아 붙이기만 함. 글자·도로명도 이미지에 들어 있음",
+          },
+          {
+            label: "선례",
+            items:
+              "구글맵·네이버지도가 같은 환경에서도 부드러운 이유를 래스터 타일로 보고, Google Maps SDK의 래스터 모드를 그대로 씀",
+          },
+          {
+            label: "회전",
+            items:
+              "Google 지도의 회전은 벡터 지도에서만 동작해, 래스터에서는 어댑터의 CSS 회전으로 대신함",
           },
         ],
       },
@@ -855,9 +890,13 @@ export const CASES: CaseStudy[] = [
       },
       {
         label: "확대",
-        title: "확대 중에는 늘려 보여 주고, 멈춘 뒤 한 번만 그리기",
+        title: "확대 동작 중에는 늘려 보여 주고, 멈춘 뒤 한 번만 그리기",
         metrics: [
-          { label: "확대하는 동안 FPS", before: "약 20fps", after: "약 59fps" },
+          {
+            label: "지도 확대 동작 중 FPS",
+            before: "약 20fps",
+            after: "약 59fps",
+          },
         ],
         rows: [
           {
@@ -888,12 +927,12 @@ export const CASES: CaseStudy[] = [
         title: "회전을 포기하면 이동이 약 3배 빨라진다",
         metrics: [
           {
-            label: "정북 고정 · 이동",
+            label: "정북 고정 · 지도 이동",
             before: "약 15fps",
             after: "46.5~49fps",
             note: "약 3배",
           },
-          { label: "정북 고정 · 확대", after: "약 2.5배" },
+          { label: "정북 고정 · 확대 동작 중", after: "약 2.5배" },
         ],
         rows: [
           {
@@ -916,21 +955,22 @@ export const CASES: CaseStudy[] = [
       },
     ],
     kicker: "GIS Viewer",
-    title: "GPU 없는 디바이스에서 지도 확대 FPS 약 3배 개선 (20 → 59fps)",
+    title:
+      "GPU 없는 디바이스에서 지도 확대 동작 중 FPS 약 3배 개선 (20 → 59fps)",
     focus: "성능 개선",
     period: "2026.07",
     stack: ["WebGL", "Google Maps", "Pointer·Wheel 이벤트"],
     summary:
-      "GPU 없는 디바이스를 자동으로 판별해 배경 지도의 표현을 낮추고, 확대 중 그리기를 미뤄 확대 FPS를 약 3배 높였습니다.",
+      "GPU 없는 디바이스에서는 서버가 그려 둔 래스터 지도를 쓰고, 확대 동작 중에는 다시 그리기를 미뤄 FPS를 약 3배 높였습니다.",
     context:
-      "GPU 없는 디바이스에서는 지도가 멈춰 있으면 60fps였지만, 끌거나 확대하는 동안 프레임이 떨어졌습니다.",
+      "GPU 없는 디바이스에서는 지도를 그리는 일까지 CPU가 맡아, 멈춰 있으면 60fps였지만 끌거나 확대하는 동안 프레임이 떨어졌습니다.",
     decision: [
-      "판별되면 래스터 지도로 전환하고, 흐림 효과를 걷어냈습니다.",
-      "확대 중에는 늘려 보여 주고 멈춘 뒤 한 번만 그리게 했습니다.",
+      "GPU가 없다고 판별되면, 기기가 도로·건물 모양을 직접 그리는 벡터 지도 대신 서버가 그려 둔 이미지 타일을 붙이기만 하는 래스터 지도로 바꿨습니다.",
+      "확대 동작 중에는 지금 화면을 늘려 보여 주고, 멈춘 뒤 한 번만 다시 그리게 했습니다.",
     ],
     result: [
-      "확대하는 동안 FPS 약 20fps → 59fps",
-      "정북 고정 모드에서 이동 약 15fps → 46.5~49fps",
+      "지도 확대 동작 중 FPS 약 20fps → 59fps",
+      "정북 고정 모드에서 지도 이동 약 15fps → 46.5~49fps",
     ],
   },
   {
@@ -1134,6 +1174,7 @@ export const CASES: CaseStudy[] = [
         ],
       },
     ],
+    figure: "gis-georef",
     kicker: "GIS Viewer",
     title:
       "CAD 도면에서 설비 3천여 개의 GPS 좌표를 추출해 위치 정보가 없던 설비 데이터에 적용",
@@ -1151,6 +1192,170 @@ export const CASES: CaseStudy[] = [
     result: [
       "설비번호 라벨 3,084개에서 설비별 GPS 좌표 추출",
       "기존 설비 데이터에 좌표를 적용해 지도에 표시",
+    ],
+  },
+  // 3D 뷰어 — 사내 Task Backlog 티켓(SDViewer 2026.03~04 솔루션 조사, GIS 2026.05~06 파노라마 뷰어 구현)의 사실만
+  {
+    id: "gis-3d",
+    sections: [
+      {
+        label: "3D 모델",
+        title: "NWD 3D 모델을 웹에서 여는 세 가지 방법",
+        problem:
+          "3D 모델은 Autodesk Navisworks의 NWD 파일이라 웹에서 바로 열 수 없었습니다. 바이너리 형식을 해석하는 로더를 직접 만들려면 리버스 엔지니어링이 필요해, 기존 솔루션으로 변환하는 경로를 비교했습니다.",
+        rows: [
+          {
+            label: "Navisworks",
+            items:
+              "Navisworks에서 IFC로 내보낸 뒤 web-ifc·@thatopen/components로 표시. 월 $145(연 $1,145)에 IFC 내보내기 플러그인 €500. 파일을 로컬에 둘 수 있지만 변환은 한 건씩 손으로 해야 함",
+          },
+          {
+            label: "APS 변환 API",
+            items:
+              "Autodesk Platform Services의 Model Derivative API로 SVF·SVF2로 바꿔 Autodesk Viewer SDK로 표시하거나, SVF를 glTF로 바꿔 Three.js로 표시. 변환 1회 약 $4.5이고 용량에 따른 차이 없음. 일괄 변환이 되지만 변환 전·후 파일이 APS 클라우드에 저장됨",
+          },
+          {
+            label: "HOOPS SDK",
+            items:
+              "공급사에 직접 문의해 라이선스 비용 확인 — Exchange 단독 연 $6.5만, Community 포함 연 $10만(정가)",
+          },
+        ],
+        note: "비용은 2026년 3월 조사 기준",
+      },
+      {
+        label: "판단",
+        title: "비용은 APS, 대용량이면 SVF2와 Autodesk Viewer SDK",
+        rows: [
+          {
+            label: "비용",
+            items: "비용 면에서는 APS 변환 API를 쓰는 방안이 가장 낫다고 정리",
+          },
+          {
+            label: "파이프라인",
+            items:
+              "모델이 대용량이고 개발 공수를 줄이는 것이 우선이면 NWD → SVF2 → Autodesk Viewer SDK 파이프라인을 제안",
+          },
+          {
+            label: "요금 재확인",
+            items:
+              "'토큰 하나로 2회 변환'이라는 정보가 틀렸음을 확인하고, 변환 1회 1.5토큰(토큰당 $3)으로 비용을 바로잡음",
+          },
+          {
+            label: "SDK 범위",
+            items:
+              "Autodesk Viewer SDK로 구성 요소 강조, 요소 id에 연결한 사용자 정의 데이터 표시·관리, HTML 마크업, 모델 계층 구조 표시가 되는지 확인. 원본 파일은 고칠 수 없어 메타데이터 편집은 사용자 정의 데이터로 관리해야 함",
+          },
+        ],
+      },
+      {
+        label: "파노라마",
+        title: "로드뷰 라이브러리 비교와 촬영 데이터 요건",
+        rows: [
+          {
+            label: "three.js",
+            items:
+              "구현 난이도는 높지만 구조·UX를 자유롭게 바꿀 수 있고, 커뮤니티가 활발해 장기 유지보수에 유리",
+          },
+          {
+            label: "Photo Sphere Viewer",
+            items:
+              "three.js 기반 파노라마 전용 라이브러리. 렌더링·시점 이동·핫스팟을 기본 제공해 빨리 만들 수 있지만 대용량 처리에 한계",
+          },
+          {
+            label: "Marzipano",
+            items:
+              "대용량 처리에 특화됐지만 최근 업데이트가 없고 커뮤니티가 작음",
+          },
+          {
+            label: "선택 기준",
+            items:
+              "빠른 MVP는 Photo Sphere Viewer, 커스터마이징·확장성은 three.js, 고해상도 대용량은 Marzipano로 상황별 기준을 정리",
+          },
+          {
+            label: "데이터 요건",
+            items:
+              "지점마다 스티칭을 마친 360° 파노라마, 지점 ID, 위도·경도, 이미지 기준 방향(위치 비율 또는 각도)",
+          },
+        ],
+      },
+      {
+        label: "핫스팟",
+        title: "실제 거리로 맞춘 파노라마 핫스팟",
+        lead: "파노라마 지점과 설비가 모두 GPS 좌표를 가져, 핫스팟의 크기와 위치를 실제 수평 거리에 맞춰 원근대로 보정했습니다.",
+        rows: [
+          {
+            label: "이동",
+            items:
+              "연결된 지점(파란 화살표), 반경 안의 같은 층 지점(회색 화살표), 스카이뷰 지점(비행기 아이콘)으로 나눠 표시",
+          },
+          {
+            label: "반경",
+            items:
+              "근접 지점·설비를 띄울 반경을 5~50m 슬라이더로 조절하고, 미니맵에 반경을 함께 표시",
+          },
+          {
+            label: "미리보기",
+            items:
+              "핫스팟에 마우스를 올리면 대상 지점의 이름·거리와 그 지점에서 보이는 설비 목록을 표시",
+          },
+          {
+            label: "설비",
+            items:
+              "반경 안의 설비를 거리(m)·방향과 함께 띄우고, 누르면 오른쪽 사이드바에 설비 정보를 표시",
+          },
+          {
+            label: "층",
+            items:
+              "지상 지점은 층(1F·2F) 정보를 가져 층 필터를 두고, 다른 층으로 가는 버튼은 화면 오른쪽에 고정",
+          },
+        ],
+      },
+      {
+        label: "방향",
+        title: "지금 어디서 어느 쪽을 보는지",
+        rows: [
+          {
+            label: "방향 표시",
+            items:
+              "위쪽 눈금과 나침반으로 보는 방향을 표시하고, 나침반을 누르면 정북으로 회전",
+          },
+          {
+            label: "정북 보정",
+            items:
+              "촬영 업체가 준 파노라마의 기준 방향에 오차가 있어 지점별 정북 보정 값(northOffset)으로 맞추고, 값이 바뀌어도 핫스팟이 어긋나지 않는지 확인",
+          },
+          {
+            label: "미니맵",
+            items:
+              "현재 지점의 위치와 연결된 지점 사이의 선을 미니맵에 표시하고, 미니맵에서도 층 필터·보기 모드를 바꿈",
+          },
+          {
+            label: "스카이뷰",
+            items:
+              "드론으로 찍은 스카이뷰 지점을 지상 지점과 나눠 따로 켜고 끄며, 스카이뷰 지점끼리 이어 이동",
+          },
+        ],
+      },
+    ],
+    kicker: "GIS Viewer",
+    title: "3D 모델·360° 파노라마 뷰어 솔루션 비교와 구현",
+    focus: "기능 개발",
+    period: "2026.03 – 2026.06",
+    stack: ["Three.js", "NWD·SVF·glTF", "GPS 좌표"],
+    summary:
+      "3D 모델(NWD)을 웹에서 여는 방법을 비용·운영 조건으로 비교해 변환 경로를 제안하고, 360° 파노라마 뷰어는 실제 GPS 거리에 맞춘 핫스팟으로 구현했습니다.",
+    context: [
+      "3D 모델은 Navisworks NWD 파일이라 웹에서 바로 열 수 없었고, 형식을 직접 해석하려면 리버스 엔지니어링이 필요했습니다.",
+      "파노라마 지점과 설비는 GPS 좌표만 가지고 있어, 360° 화면 안 어디에 어떤 크기로 띄울지 정해야 했습니다.",
+    ],
+    decision: [
+      "NWD 변환 경로 세 가지(Navisworks + IFC, APS 변환 API, HOOPS SDK)를 비용·클라우드 저장·일괄 변환 여부로 비교했습니다.",
+      "로드뷰 라이브러리 세 가지를 비교해 상황별 선택 기준과 촬영 데이터 요건을 정리했습니다.",
+      "핫스팟의 크기·위치를 GPS 수평 거리로 보정하고, 연결·근접·스카이뷰 핫스팟과 5~50m 반경 조절을 구현했습니다.",
+    ],
+    result: [
+      "비용 면에서는 APS 변환 API, 대용량·공수 절감이 우선이면 NWD → SVF2 → Autodesk Viewer SDK 경로를 제안",
+      "파노라마 뷰어를 포함한 라이브러리를 GitHub Packages로 배포",
     ],
   },
   {
@@ -1357,6 +1562,7 @@ export const CASES: CaseStudy[] = [
       },
     ],
     visual: "agent",
+    figure: "agent-arch",
     kicker: "노코드 데이터 관리 플랫폼",
     title: "AI 에이전트 연동으로 템플릿 구성 시간 단축",
     focus: "AI 활용",
@@ -1553,7 +1759,7 @@ export const CASES: CaseStudy[] = [
       },
     ],
     kicker: "정유 공정 작업 관리 플랫폼 SI",
-    title: "AI 안전 분석 기능과 SSE 스트리밍 데이터 계층 구축",
+    title: "SSE 기반 실시간 스트림 데이터 상태 관리 및 UI 구현",
     focus: "AI 활용",
     period: "2024.09 – 2026.06",
     stack: ["Next.js", "React Query", "fetch · ReadableStream", "SSE"],
@@ -1604,6 +1810,7 @@ export const CASES: CaseStudy[] = [
         ],
       },
     ],
+    figure: "refactor-inject",
     kicker: "정유 공정 작업 관리 플랫폼 SI",
     title: "하드코딩된 정적 페이지를 동적 페이지로 재설계해 재사용성 향상",
     focus: "구조 개선",
@@ -2088,6 +2295,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
       "gis-lowpower",
       "gis-adapter",
       "gis-equipment",
+      "gis-3d",
     ],
     extras: [
       {
@@ -2119,6 +2327,14 @@ export const DECK_PROJECTS = [
   "gis-overlay",
   "gis-lowpower",
   "gis-equipment",
+];
+
+/** PDF 포트폴리오 마지막 장에 보일 대표 토이 프로젝트(서비스 경로) — 적은 순서대로 */
+export const DECK_TOYS = [
+  "/nemo-nemo-beam",
+  "/voyager",
+  "/knit-muffler",
+  "/yearly-receipt",
 ];
 
 export const TOY_SUMMARIES: Record<string, string> = {
@@ -2527,15 +2743,66 @@ export const EARLY_PROJECTS: EarlyProject[] = [
   {
     id: "mileage",
     name: "SW 활동 마일리지 사이트",
-    where: "부산대 SW융합교육원 조교 · 2024",
-    role: "유지보수·기능 개발",
+    where: "부산대학교 소프트웨어융합교육원 SW개발팀 조교 · 2024.02 – 08",
+    role: "유지보수·기능 개발 · 웹사이트 QA",
     desc: "학생 SW 활동 마일리지 관리 웹사이트",
     points: [
       "HTML·CSS·JavaScript·PHP 기존 소스 유지보수",
       "마일리지 적립 기준과 계산 로직 설계, 관리 기능 구현",
       "공식 웹사이트 QA — 오류·개선 사항을 정리해 외주 업체에 전달·관리",
     ],
-    stack: ["PHP", "JavaScript"],
+    // 이력서(조교 아르바이트 항목)에 적힌 사실만 쓴다. 화면 캡처·적립 기준 예시가 생기면 장에 더한다.
+    sections: [
+      {
+        label: "개요",
+        title: "SW개발팀 조교로 맡은 세 가지 일",
+        lead: "부산대학교 소프트웨어융합교육원 SW개발팀에서 7개월간 조교로 일하며 웹사이트 두 곳과 교내 특강 운영을 맡았습니다.",
+        rows: [
+          {
+            label: "마일리지 사이트",
+            items: "학생 SW 활동 마일리지 관리 웹사이트 유지보수·기능 개발",
+          },
+          {
+            label: "공식 웹사이트",
+            items: "교육원 공식 웹사이트 기능 테스트·품질 관리",
+          },
+          { label: "SW 개발 특강", items: "교내 SW 개발 특강 운영·진행 보조" },
+        ],
+      },
+      {
+        label: "마일리지",
+        title: "기존 소스 유지보수와 마일리지 로직 설계",
+        lead: "HTML·CSS·JavaScript·PHP로 된 기존 소스코드를 유지보수하면서, 마일리지 기능을 설계하고 구현했습니다.",
+        steps: [
+          { who: "적립 기준", text: "마일리지 적립 기준을 설계했습니다." },
+          {
+            who: "계산 로직",
+            text: "적립 기준에 맞춰 마일리지를 계산하는 로직을 설계했습니다.",
+          },
+          { who: "관리 기능", text: "마일리지 관리 기능을 구현했습니다." },
+        ],
+      },
+      {
+        label: "QA",
+        title: "공식 웹사이트 QA와 외주 업체 소통",
+        lead: "교육원 공식 웹사이트의 기능 테스트와 품질 관리를 맡았습니다.",
+        steps: [
+          {
+            who: "기능 테스트",
+            text: "공식 웹사이트의 기능을 테스트했습니다.",
+          },
+          {
+            who: "정리",
+            text: "테스트에서 발견한 오류와 개선 사항을 정리했습니다.",
+          },
+          {
+            who: "전달·관리",
+            text: "정리한 내용을 외주 개발업체에 전달하고 관리했습니다.",
+          },
+        ],
+      },
+    ],
+    stack: ["PHP", "JavaScript", "HTML·CSS"],
   },
   {
     id: "doore",
@@ -3380,7 +3647,7 @@ export const COMMUNITY: CommunityItem[] = [
     period: "2023.11 – 12(2개월)",
     icon: { src: "/career/cholog.png", alt: "초록 캐릭터 로고" },
     points: [
-      "부산대 운영진으로서 실습과 미션 기반 스프링 기초 스터디를 운영. 상호 코드 리뷰 문화 도입",
+      "부산대학교 운영진으로서 실습과 미션 기반 스프링 기초 스터디를 운영. 상호 코드 리뷰 문화 도입",
       "주차마다 미니 강의·실습·학습 테스트·미션 제출·코드 리뷰·피드백 작성으로 진행",
     ],
     links: [{ label: "초록 공식 사이트", href: "https://cho-log.github.io/" }],

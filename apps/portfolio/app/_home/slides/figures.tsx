@@ -1,6 +1,15 @@
 /**
  * 밝은 슬라이드용 정적 도식. 실제 코드·스키마에 있는 이름만 쓴다.
+ * `LightFigure`가 id(`FigureId`)로 고른다 — 사이트 장(`Section.figure`)과 PDF 덱(`CaseStudy.figure`)이 함께 쓴다.
  */
+import type { FigureId } from "../data";
+import {
+  AgentFigure,
+  GeorefFigure,
+  LodFigure,
+  RasterFigure,
+  RefactorFigure,
+} from "./explainers";
 
 /* ───────── 두레 ERD — 2024.01 직접 작성한 schema.sql 기준 ───────── */
 
@@ -178,4 +187,31 @@ export function ErdFigure() {
       })}
     </svg>
   );
+}
+
+/** PDF 덱 그림 위에 붙는 한 줄 제목 */
+export const FIGURE_TITLES: Record<FigureId, string> = {
+  "doore-erd": "두레 초기 ERD",
+  "gis-lod": "마커 LOD — 멀리 볼 땐 대표 지점만",
+  "gis-raster": "벡터 지도와 래스터 지도, 그리고 확대 동작",
+  "gis-georef": "도면 위 라벨 자리를 위도·경도로",
+  "agent-arch": "요청 명령이 템플릿으로 저장되기까지",
+  "refactor-inject": "정적 페이지 여러 개 → 동적 페이지 하나",
+};
+
+export function LightFigure({ id }: { id: FigureId }) {
+  switch (id) {
+    case "doore-erd":
+      return <ErdFigure />;
+    case "gis-lod":
+      return <LodFigure />;
+    case "gis-raster":
+      return <RasterFigure />;
+    case "gis-georef":
+      return <GeorefFigure />;
+    case "agent-arch":
+      return <AgentFigure />;
+    case "refactor-inject":
+      return <RefactorFigure />;
+  }
 }
