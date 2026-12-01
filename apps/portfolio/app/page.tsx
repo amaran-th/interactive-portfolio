@@ -7,10 +7,14 @@ import {
   FileText,
   FlaskConical,
   NotebookPen,
+  PenLine,
+  Quote,
 } from "lucide-react";
 import ActivityCards from "./_home/ActivityCards";
 import CareerSection from "./_home/CareerSection";
+import CopyEmail from "./_home/CopyEmail";
 import CoverArt from "./_home/CoverArt";
+import { GithubIcon } from "./_home/icons";
 import OceanBackdrop from "./_home/OceanBackdrop";
 import {
   BELIEF,
@@ -72,43 +76,55 @@ export default async function Home() {
             PDF 포트폴리오
           </Link>
           {[
-            { href: PROFILE.github, label: "GitHub" },
-            { href: PROFILE.blog, label: "블로그" },
+            { href: PROFILE.github, label: "GitHub", Icon: GithubIcon },
+            { href: PROFILE.blog, label: "블로그", Icon: PenLine },
           ].map((l) => (
             <a
               key={l.href}
               href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass inline-flex items-center gap-1 rounded-full border border-white/25 px-4 py-2 font-medium transition-colors hover:border-white/50"
+              className="glass inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 font-medium transition-colors hover:border-white/50"
             >
+              <l.Icon className="size-4" />
               {l.label}
-              <ArrowUpRight className="size-3.5" />
+              <ArrowUpRight className="-ml-0.5 size-3.5 opacity-80" />
             </a>
           ))}
         </div>
+        <CopyEmail email={PROFILE.email} />
       </header>
 
       <main className="relative mx-auto flex max-w-7xl flex-col gap-20 px-6 sm:gap-28">
         {/* 일하는 방식 — 아래 사례들의 요약. 카드마다 근거 사례로 이동한다 */}
         <Section id="principles" eyebrow="Principles" title="일하는 방식">
-          <blockquote className="glass mb-3 rounded-xl border-l-4 border-(--sea) p-4 text-sm leading-relaxed font-medium text-pretty break-keep">
-            “{BELIEF}”
-          </blockquote>
+          {/* 가치관 — 상자·배경 없이 큰 인용 글자로 */}
+          <figure className="mb-8">
+            <Quote
+              aria-hidden
+              className="size-8 fill-(--sea) text-(--sea) opacity-90"
+            />
+            <blockquote className="mt-3 max-w-3xl text-xl leading-snug font-semibold tracking-tight text-pretty break-keep text-white sm:text-[1.7rem]">
+              {BELIEF}
+            </blockquote>
+          </figure>
           <ul className="grid gap-3 md:grid-cols-3">
-            {PRINCIPLES.map((p) => (
+            {PRINCIPLES.map((p, i) => (
               <li key={p.title}>
                 <a
                   href={`#p-${p.ref}`}
-                  className="glass group flex h-full flex-col rounded-xl border border-white/10 p-4 transition-colors hover:border-white/25"
+                  className="glass group flex h-full flex-col rounded-xl border border-white/10 p-5 transition-colors hover:border-white/25"
                 >
-                  <span className="text-sm font-semibold break-keep">
+                  <span className="font-mono text-xs font-semibold text-(--sea)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mt-2 text-[17px] leading-snug font-bold tracking-tight break-keep text-white">
                     {p.title}
                   </span>
-                  <span className="mt-1 flex-1 text-sm leading-relaxed break-keep text-gray-400">
+                  <span className="mt-3 flex-1 border-t border-white/15 pt-3 text-[13px] leading-relaxed break-keep text-white/75">
                     {p.body}
                   </span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs text-gray-500 group-hover:text-white">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs text-white/60 group-hover:text-white">
                     사례 보기
                     <ArrowDown className="size-3" />
                   </span>

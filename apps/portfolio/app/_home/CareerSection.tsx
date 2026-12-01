@@ -48,7 +48,7 @@ export default function CareerSection() {
           </div>
         ))}
       </dl>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <section>
           <SectionTitle sub id="career-timeline" title="타임라인" />
           <div className="mb-5 flex flex-wrap gap-4 text-xs text-gray-400">
@@ -146,11 +146,11 @@ export default function CareerSection() {
                         className="size-10 shrink-0 rounded-lg bg-white object-contain"
                       />
                     ) : null}
-                    <p className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+                    <p className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                       <span className="text-sm font-semibold break-keep">
                         {c.name}
                       </span>
-                      <span className="shrink-0 font-mono text-xs text-gray-500">
+                      <span className="font-mono text-xs text-gray-500 sm:shrink-0">
                         {withDuration(c.period)}
                       </span>
                     </p>

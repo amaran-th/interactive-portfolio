@@ -1,4 +1,3 @@
-import { Mail } from "lucide-react";
 import { PROFILE } from "./data";
 import JellyFooter from "./JellyFooter";
 import SectionAnchors, { type Anchor } from "./SectionAnchors";
@@ -6,16 +5,10 @@ import SectionAnchors, { type Anchor } from "./SectionAnchors";
 export function SiteFooter() {
   return (
     <JellyFooter>
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-10 text-sm text-gray-300 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto max-w-7xl px-6 py-10 text-sm text-gray-300">
         <span className="font-mono">
           {PROFILE.handle}. · {PROFILE.name}
         </span>
-        <a
-          href={`mailto:${PROFILE.email}`}
-          className="inline-flex items-center gap-1.5 hover:text-white"
-        >
-          <Mail className="size-4" /> {PROFILE.email}
-        </a>
       </div>
     </JellyFooter>
   );

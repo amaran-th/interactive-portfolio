@@ -158,7 +158,7 @@ export function IntroSlide({ deck }: { deck: Deck }) {
       tone={tone}
       footer={
         <span className="font-mono">
-          {PROFILE.email} · {host(PROFILE.github)} · {host(PROFILE.blog)} ·{" "}
+          {host(PROFILE.github)} · {host(PROFILE.blog)} ·{" "}
           <a href={PROFILE.site} style={{ color: tone.main }}>
             {SITE}
           </a>

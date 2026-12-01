@@ -106,7 +106,7 @@ export default function PdfPage() {
           {HAS_FILE ? (
             <a
               href={FILE}
-              download={`${PROFILE.name}_포트폴리오.pdf`}
+              download={`${PROFILE.name}_SW개발자.pdf`}
               className="inline-flex items-center gap-1.5 rounded-full bg-cyan-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
             >
               <Download className="size-4" />

@@ -20,11 +20,18 @@ export function listPaletteSets(): PaletteSet[] {
   }
 }
 
+// 다른 사이트에 임베드된 iframe에서는 브라우저 설정에 따라 저장이 막혀 예외가 난다 — 그때는 저장만 건너뛴다
+function saveSets(sets: PaletteSet[]): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(sets));
+  } catch {}
+}
+
 export function createPaletteSet(name: string, colors: string[]): PaletteSet {
   const set: PaletteSet = { id: uid(), name, colors: colors.slice() };
   const sets = listPaletteSets();
   sets.push(set);
-  localStorage.setItem(KEY, JSON.stringify(sets));
+  saveSets(sets);
   return set;
 }
 
@@ -33,7 +40,7 @@ export function renamePaletteSet(id: string, name: string): void {
   const set = sets.find((s) => s.id === id);
   if (!set) return;
   set.name = name;
-  localStorage.setItem(KEY, JSON.stringify(sets));
+  saveSets(sets);
 }
 
 export function updatePaletteSetColors(id: string, colors: string[]): void {
@@ -41,10 +48,10 @@ export function updatePaletteSetColors(id: string, colors: string[]): void {
   const set = sets.find((s) => s.id === id);
   if (!set) return;
   set.colors = colors.slice();
-  localStorage.setItem(KEY, JSON.stringify(sets));
+  saveSets(sets);
 }
 
 export function deletePaletteSet(id: string): void {
   const sets = listPaletteSets().filter((s) => s.id !== id);
-  localStorage.setItem(KEY, JSON.stringify(sets));
+  saveSets(sets);
 }

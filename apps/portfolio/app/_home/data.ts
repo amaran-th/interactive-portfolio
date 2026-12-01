@@ -3625,7 +3625,7 @@ export const COMMUNITY: CommunityItem[] = [
     ],
     video: {
       id: "ayYHHOcu3Nk",
-      title: "[BDD 1기] 팀간 경쟁 서비스 DooRe 백엔드 발표",
+      title: "[BDD 1기 세미나] DooRe 백엔드 발표 영상",
     },
     links: [
       {
