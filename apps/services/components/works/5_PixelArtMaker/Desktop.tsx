@@ -65,6 +65,10 @@ const ICON_FOOTPRINT = ICON_BOX;
 
 // 일반 픽셀아트 항목이 아닌 시스템 아이콘들 — 다중 선택·박스 선택·휴지통 삭제
 // 대상에서 제외되고, 저장된 위치가 없을 때는 그리드 기본값 대신 CSS 코너 배치를 쓴다.
+// 모바일에서는 아이콘을 한 번 탭하면 연다 — 움직이지 않고 이 시간 안에 뗀 것만 탭으로 본다.
+// 길게 누르기(메뉴)도 이 시간을 기준으로 떠서 메뉴가 뜬 뒤 손을 떼도 열리지 않는다.
+const TAP_MAX_MS = 500;
+
 const TRASH_ID = "__trash__";
 const FORMAT_ID = "__format__";
 const LAUNCHER_ID = "__editor_launcher__";
@@ -147,6 +151,9 @@ export default function Desktop({
   // 특수 아이콘(트래시/포맷) 자체를 드래그하는 동안에는 pointerup이 그 위에서
   // 발생해도(예: 휴지통 위로 아이콘을 놓는 삭제 동작) 위치 이동으로만 처리해야 한다.
   const draggingSpecialRef = useRef<string | null>(null);
+  // 모바일 탭 — pointerup에서 탭으로 판정된 아이콘 id를 적어 두고, 뒤이은 click에서 연다.
+  // pointerup에서 바로 열면 바뀐 화면 위로 같은 click이 떨어져 엉뚱한 버튼이 눌린다.
+  const tapIdRef = useRef<string | null>(null);
   const [mobileDrag, setMobileDrag] = useState<{
     id: string;
     dx: number;
@@ -436,7 +443,9 @@ export default function Desktop({
       const startX = e.clientX;
       const startY = e.clientY;
       const MOVE_THRESHOLD = 4;
+      const startedAt = performance.now();
       let moved = false;
+      tapIdRef.current = null;
 
       const move = (ev: PointerEvent) => {
         const dx = ev.clientX - startX;
@@ -449,6 +458,13 @@ export default function Desktop({
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
         window.removeEventListener("pointercancel", up);
+        if (
+          !moved &&
+          ev.type === "pointerup" &&
+          performance.now() - startedAt < TAP_MAX_MS
+        ) {
+          tapIdRef.current = id;
+        }
         if (moved) {
           const rect = containerRef.current?.getBoundingClientRect();
           const cellPx = effectiveScale * GRID_STEP;
@@ -481,7 +497,13 @@ export default function Desktop({
   // 완전히 독립된 리스너로 동작해 기존 드래그·우클릭 로직은 건드리지
   // 않는다 — 손가락이 일정 거리 이상 움직이면(드래그로 판정되는 것과 같은
   // 임계값) 다음 우클릭 메뉴가 뜨지 않도록 스스로 취소한다.
-  const LONG_PRESS_MS = 500;
+  // 모바일 탭으로 판정된 그 아이콘의 click일 때만 연다(데스크톱은 더블클릭으로 연다)
+  const tapOpen = (id: string, open: () => void) => () => {
+    if (!isMobile || tapIdRef.current !== id) return;
+    tapIdRef.current = null;
+    open();
+  };
+
   const LONG_PRESS_MOVE_THRESHOLD = 4;
 
   const startLongPress = useCallback(
@@ -511,7 +533,7 @@ export default function Desktop({
         done = true;
         cleanup();
         onFire(startX, startY);
-      }, LONG_PRESS_MS);
+      }, TAP_MAX_MS);
 
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", cancel);
@@ -719,7 +741,10 @@ export default function Desktop({
                   startIconDrag(art.id, e);
                 }
               }}
-              onDoubleClick={() => onOpen(art.id)}
+              onDoubleClick={() => {
+                if (!isMobile) onOpen(art.id);
+              }}
+              onTap={tapOpen(art.id, () => onOpen(art.id))}
               onRenameConfirm={(next) => {
                 renamePixelArt(art.id, next);
                 setRenamingId(null);
@@ -830,7 +855,8 @@ export default function Desktop({
               startIconDrag(FORMAT_ID, e);
             }
           }}
-          onDoubleClick={() => setPendingFormat(true)}
+          onDoubleClick={isMobile ? undefined : () => setPendingFormat(true)}
+          onClick={tapOpen(FORMAT_ID, () => setPendingFormat(true))}
           onContextMenu={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -884,9 +910,8 @@ export default function Desktop({
               startIconDrag(WALLPAPER_ID, e);
             }
           }}
-          onDoubleClick={() =>
-            onOpen(isMobile ? WALLPAPER_ID_MOBILE : WALLPAPER_ID)
-          }
+          onDoubleClick={isMobile ? undefined : () => onOpen(WALLPAPER_ID)}
+          onClick={tapOpen(WALLPAPER_ID, () => onOpen(WALLPAPER_ID_MOBILE))}
           onContextMenu={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -943,7 +968,8 @@ export default function Desktop({
               startIconDrag(LAUNCHER_ID, e);
             }
           }}
-          onDoubleClick={onOpenLauncher}
+          onDoubleClick={isMobile ? undefined : onOpenLauncher}
+          onClick={tapOpen(LAUNCHER_ID, onOpenLauncher)}
           onContextMenu={(e) => {
             e.preventDefault();
             e.stopPropagation();

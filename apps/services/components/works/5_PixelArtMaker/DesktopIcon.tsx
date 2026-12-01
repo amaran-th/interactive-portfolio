@@ -21,6 +21,7 @@ export default function DesktopIcon({
   editing,
   onPointerDownIcon,
   onDoubleClick,
+  onTap,
   onContextMenu,
   onRenameConfirm,
   onRenameCancel,
@@ -36,6 +37,8 @@ export default function DesktopIcon({
   editing: boolean;
   onPointerDownIcon: (e: React.PointerEvent) => void;
   onDoubleClick: () => void;
+  // 모바일 한 번 탭으로 열기 — 이어지는 click 이벤트에서 부른다
+  onTap?: () => void;
   onContextMenu: (e: React.MouseEvent) => void;
   onRenameConfirm: (name: string) => void;
   onRenameCancel: () => void;
@@ -110,14 +113,12 @@ export default function DesktopIcon({
       className={`flex flex-col items-center ${selected ? "bg-violet-500/15" : "hover:bg-black/5"}`}
       onPointerDown={editing ? undefined : onPointerDownIcon}
       onDoubleClick={editing ? undefined : onDoubleClick}
+      onClick={editing ? undefined : onTap}
       onContextMenu={editing ? undefined : onContextMenu}
     >
       {mobileLayout ? (
         <div className={MOBILE_ICON_CARD}>
-          <canvas
-            ref={canvasRef}
-            style={{ imageRendering: "pixelated" }}
-          />
+          <canvas ref={canvasRef} style={{ imageRendering: "pixelated" }} />
         </div>
       ) : (
         <canvas

@@ -157,12 +157,13 @@ export function IntroSlide({ deck }: { deck: Deck }) {
       total={deck.total}
       tone={tone}
       footer={
-        <span className="font-mono">
-          {host(PROFILE.github)} · {host(PROFILE.blog)} ·{" "}
-          <a href={PROFILE.site} style={{ color: tone.main }}>
-            {SITE}
-          </a>
-        </span>
+        <a
+          href={PROFILE.site}
+          className="font-mono"
+          style={{ color: tone.main }}
+        >
+          {SITE}
+        </a>
       }
     >
       <div className="flex gap-8">
@@ -580,23 +581,7 @@ export function ExtrasSlide({ deck }: { deck: Deck }) {
     { label: "기술 블로그", href: PROFILE.blog, icon: null },
   ];
   return (
-    <Frame
-      no={deck.total}
-      total={deck.total}
-      tone={tone}
-      footer={
-        <span>
-          프로젝트별 상세 슬라이드와 인터랙션 기록 ·{" "}
-          <a
-            href={PROFILE.site}
-            className="font-mono"
-            style={{ color: tone.main }}
-          >
-            {SITE}
-          </a>
-        </span>
-      }
-    >
+    <Frame no={deck.total} total={deck.total} tone={tone}>
       <h2 className="text-[24px] leading-[1.3] font-bold tracking-tight text-slate-900">
         기타 활동
       </h2>

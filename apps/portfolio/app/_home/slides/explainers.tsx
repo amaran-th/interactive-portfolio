@@ -453,7 +453,7 @@ export function RasterFigure() {
         x={220}
         y={20}
         tone="warn"
-        lines={["GPU가 없으면", "CPU가 그려 느림"]}
+        lines={["GPU 가속 미지원이면", "CPU가 그려 느림"]}
       />
 
       {/* 래스터 */}
@@ -564,7 +564,7 @@ export function GeorefFigure() {
     <Svg
       w={320}
       h={206}
-      label="CAD 도면에서 설비번호 라벨이 도면 안 어디쯤인지 비율로 구하고, 네 모서리 GPS 사이 같은 비율 지점을 위도·경도로 삼는다"
+      label="CAD 도면 파일에서 설비번호 라벨이 도면 안 어디쯤인지 비율로 구하고, 네 모서리 GPS 사이 같은 비율 지점을 위도·경도로 삼는다"
     >
       <T x={0} y={10} weight={700}>
         ① DXF 도면 속 라벨 자리

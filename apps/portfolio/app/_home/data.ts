@@ -56,7 +56,7 @@ export const PRINCIPLES = [
   },
   {
     title: "추측하지 않고 측정해서 원인을 찾습니다",
-    body: "GPU 없는 디바이스에서 지도가 끊기는 문제를 GPU를 끈 브라우저로 재현해 측정했습니다. 코드만 보고 세운 가설 두 개가 틀렸음을 확인했고, 측정으로 찾은 강제 리플로우부터 고쳤습니다.",
+    body: "GPU 가속을 지원하지 않는 디바이스에서 지도가 끊기는 문제를 GPU를 끈 브라우저로 재현해 측정했습니다. 코드만 보고 세운 가설 두 개가 틀렸음을 확인했고, 측정으로 찾은 강제 리플로우부터 고쳤습니다.",
     ref: "gis-overlay",
   },
   {
@@ -133,7 +133,7 @@ export const METRICS: Metric[] = [
     case: "gis-overlay",
   },
   {
-    label: "GPU 없는 디바이스 · 지도 확대 동작 중",
+    label: "GPU 가속을 지원하지 않는 디바이스 · 지도 확대 동작 중",
     context: "확대 동작 중엔 늘려 보여 주고 멈춘 뒤 반영",
     before: { value: 20, text: "약 20fps" },
     after: { value: 59, text: "약 59fps" },
@@ -450,7 +450,7 @@ export const CASES: CaseStudy[] = [
     title: "GPS 좌표 체계 통합으로 도면 기능의 유지보수성 개선",
     focus: "구조 개선",
     period: "2026.04 – 2026.06",
-    stack: ["Next.js", "TypeScript", "SVG", "Moveable", "Haversine"],
+    stack: ["Next.js", "TypeScript"],
     summary:
       "지도 도면 교체 같은 새 요구사항에 유연하게 대응하도록, 기능마다 달랐던 도면 좌표를 GPS 하나로 통일하고 변환을 한 곳으로 모았습니다.",
     context:
@@ -597,7 +597,7 @@ export const CASES: CaseStudy[] = [
     title: "타일링 기법으로 대용량 커스텀 지도·파노라마의 첫 화면 로딩 개선",
     focus: "성능 개선",
     period: "2026.06 – 2026.07",
-    stack: ["XYZ 타일", "WebGL 텍스처", "Three.js", "HTTP 캐시"],
+    stack: ["Google Maps", "WebGL2", "Canvas", "TypeScript"],
     summary:
       "공장 도면 같은 커스텀 지도와 360° 파노라마를 타일로 나눠, 화면에 필요한 조각만 받게 했습니다.",
     context:
@@ -701,7 +701,7 @@ export const CASES: CaseStudy[] = [
           {
             label: "한계",
             items:
-              "GPU 없는 환경에서는 FPS가 오르지 않아, 그리기 단계의 비용은 GPU 없는 디바이스 대응에서 따로 다룸",
+              "GPU 가속을 지원하지 않는 디바이스에서는 FPS가 오르지 않아, 그리기 단계의 비용은 지도 확대 동작 개선에서 따로 다룸",
           },
         ],
       },
@@ -757,7 +757,7 @@ export const CASES: CaseStudy[] = [
           {
             label: "결과",
             items:
-              "줌 16에서 1,350개 → 101개. GPU 없는 환경의 개요 화면 이동 8.2fps → 12.8fps로, 오버레이를 모두 끈 상한(13.5fps)에 근접",
+              "줌 16에서 1,350개 → 101개. GPU 가속을 지원하지 않는 디바이스의 개요 화면 이동 8.2fps → 12.8fps로, 오버레이를 모두 끈 상한(13.5fps)에 근접",
           },
         ],
       },
@@ -800,7 +800,7 @@ export const CASES: CaseStudy[] = [
     result: [
       "마커 2만 개 지도 이동 0.8fps → 11.3fps",
       "마커 2만 개 기준 가장 느린 화면 갱신 6,300ms → 134ms",
-      "GPU 없는 환경의 개요 화면 이동 8.2fps → 12.8fps",
+      "GPU 가속을 지원하지 않는 디바이스의 개요 화면 이동 8.2fps → 12.8fps",
     ],
   },
   {
@@ -810,7 +810,7 @@ export const CASES: CaseStudy[] = [
         label: "문제",
         title: "멈춰 있으면 60fps, 움직이면 끊기는 지도",
         problem:
-          "GPU가 없는 디바이스에서는 화면을 그리고 합치는 일까지 CPU가 맡습니다. 지도가 멈춰 있을 때는 60fps였지만, 끌거나 확대하는 동안에는 프레임이 떨어졌습니다.",
+          "GPU 가속을 지원하지 않는 디바이스에서는 화면을 그리고 합치는 일까지 CPU가 맡습니다. 지도가 멈춰 있을 때는 60fps였지만, 끌거나 확대하는 동안에는 프레임이 떨어졌습니다.",
         metrics: [
           {
             label: "빈 곳을 끌 때 · 실제 화면 FPS",
@@ -842,7 +842,7 @@ export const CASES: CaseStudy[] = [
           {
             label: "벡터 지도",
             items:
-              "도로·건물 모양 데이터를 받아 기기가 직접 그림. GPU가 없으면 그리기까지 CPU가 맡아, 끌거나 확대할 때 느려짐",
+              "도로·건물 모양 데이터를 받아 기기가 직접 그림. GPU 가속을 지원하지 않으면 그리기까지 CPU가 맡아, 끌거나 확대할 때 느려짐",
           },
           {
             label: "래스터 지도",
@@ -956,16 +956,16 @@ export const CASES: CaseStudy[] = [
     ],
     kicker: "GIS Viewer",
     title:
-      "GPU 없는 디바이스에서 지도 확대 동작 중 FPS 약 3배 개선 (20 → 59fps)",
+      "GPU 가속을 지원하지 않는 디바이스에서 지도 확대 동작 중 FPS 약 3배 개선 (20 → 59fps)",
     focus: "성능 개선",
     period: "2026.07",
     stack: ["WebGL", "Google Maps", "Pointer·Wheel 이벤트"],
     summary:
-      "GPU 없는 디바이스에서는 서버가 그려 둔 래스터 지도를 쓰고, 확대 동작 중에는 다시 그리기를 미뤄 FPS를 약 3배 높였습니다.",
+      "GPU 가속을 지원하지 않는 디바이스에서는 서버가 그려 둔 래스터 지도를 쓰고, 확대 동작 중에는 다시 그리기를 미뤄 FPS를 약 3배 높였습니다.",
     context:
-      "GPU 없는 디바이스에서는 지도를 그리는 일까지 CPU가 맡아, 멈춰 있으면 60fps였지만 끌거나 확대하는 동안 프레임이 떨어졌습니다.",
+      "GPU 가속을 지원하지 않는 디바이스에서는 지도를 그리는 일까지 CPU가 맡아, 멈춰 있으면 60fps였지만 끌거나 확대하는 동안 프레임이 떨어졌습니다.",
     decision: [
-      "GPU가 없다고 판별되면, 기기가 도로·건물 모양을 직접 그리는 벡터 지도 대신 서버가 그려 둔 이미지 타일을 붙이기만 하는 래스터 지도로 바꿨습니다.",
+      "GPU 가속을 지원하지 않는다고 판별되면, 기기가 도로·건물 모양을 직접 그리는 벡터 지도 대신 서버가 그려 둔 이미지 타일을 붙이기만 하는 래스터 지도로 바꿨습니다.",
       "확대 동작 중에는 지금 화면을 늘려 보여 주고, 멈춘 뒤 한 번만 다시 그리게 했습니다.",
     ],
     result: [
@@ -1054,7 +1054,7 @@ export const CASES: CaseStudy[] = [
         label: "문제",
         title: "위치 좌표가 없던 설비 데이터",
         problem:
-          "지도 위에 설비를 표시하려면 설비마다 위도·경도가 필요했지만, 기존 설비 데이터에는 위치 좌표가 없었습니다. 설비 위치를 담고 있는 자료는 CAD 도면뿐이었습니다.",
+          "지도 위에 설비를 표시하려면 설비마다 위도·경도가 필요했지만, 기존 설비 데이터에는 위치 좌표가 없었습니다. 설비 위치를 담고 있는 자료는 CAD 도면 파일뿐이었습니다.",
         rows: [
           {
             label: "설비번호 레이어",
@@ -1177,12 +1177,12 @@ export const CASES: CaseStudy[] = [
     figure: "gis-georef",
     kicker: "GIS Viewer",
     title:
-      "CAD 도면에서 설비 3천여 개의 GPS 좌표를 추출해 위치 정보가 없던 설비 데이터에 적용",
+      "CAD 도면 파일에서 설비 3천여 개의 GPS 좌표를 추출해 위치 정보가 없던 설비 데이터에 적용",
     focus: "데이터 구축",
     period: "2026.06",
-    stack: ["DXF", "Python", "QCAD", "좌표 변환"],
+    stack: ["DXF", "Python", "QCAD"],
     summary:
-      "설비 데이터에 위치 좌표가 없어, CAD 도면의 설비번호 라벨과 도면의 GPS 기준으로 설비별 위도·경도를 구해 적용했습니다.",
+      "설비 데이터에 위치 좌표가 없어, CAD 도면 파일의 설비번호 라벨과 도면의 GPS 기준으로 설비별 위도·경도를 구해 적용했습니다.",
     context:
       "지도에 설비를 표시해야 했지만 기존 설비 데이터에는 위치 좌표가 없었습니다.",
     decision: [
@@ -1451,7 +1451,7 @@ export const CASES: CaseStudy[] = [
     title: "Claude Code 커맨드로 API 연동 코드 자동화",
     focus: "AI 활용",
     period: "2026.02 – 2026.06",
-    stack: ["swagger-typescript-api", "Claude Code", "React Query", "NextAuth"],
+    stack: ["swagger-typescript-api", "Claude Code", "React Query"],
     summary:
       "Swagger 명세가 바뀔 때마다 손으로 하던 타입 재생성·변경점 확인을 Claude Code 커스텀 커맨드(/swagger)로 자동화했습니다.",
     context:
@@ -1762,7 +1762,7 @@ export const CASES: CaseStudy[] = [
     title: "SSE 기반 실시간 스트림 데이터 상태 관리 및 UI 구현",
     focus: "AI 활용",
     period: "2024.09 – 2026.06",
-    stack: ["Next.js", "React Query", "fetch · ReadableStream", "SSE"],
+    stack: ["Next.js", "React Query", "fetch", "SSE"],
     summary:
       "작업 안전 분석을 돕는 AI 기능들의 프론트엔드를 맡아, axios가 지원하지 않는 SSE 응답을 fetch 스트림으로 받는 데이터 계층을 직접 만들었습니다.",
     context:
