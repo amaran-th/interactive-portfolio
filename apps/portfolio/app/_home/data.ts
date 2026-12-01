@@ -2337,27 +2337,20 @@ export const DECK_TOYS = [
   "/yearly-receipt",
 ];
 
+/** 토이 프로젝트 한 줄 소개 — 서비스 사이트 부제(`apps/services/lib/tools.ts`의 `TOOLS[].desc`)와 같게 둔다 */
 export const TOY_SUMMARIES: Record<string, string> = {
-  "/voyager":
-    "보이저 1호의 1광일 도달을 기념해 NASA 기록 16개를 스크롤로 따라가는 8비트 연대기",
-  "/char-counter":
-    "자기소개서 분량 제한에 맞춰 글자·바이트를 세고, 넘친 부분을 표시하는 도구",
-  "/stage-lighting":
-    "무대·객석을 꾸미고 조명 큐를 만들어 재생하는 3D 무대 조명 시뮬레이터",
-  "/monorism": "칩을 뒤집고 놓으며 앞뒷면 색을 조합하는 모자이크 아트 편집기",
-  "/color-picker":
-    "이미지에서 색을 뽑아 HEX·RGB·HSL 코드와 팔레트로 정리하는 도구",
-  "/text-encoding":
-    "글자를 유니코드·UTF-8·UTF-16·EUC-KR 바이트로, 바이트를 다시 글자로 바꾸는 도구",
-  "/asset-simulator":
-    "수입·지출·이체 일정을 넣으면 미래 자산 추이를 보여 주는 시뮬레이터",
-  "/nemo-nemo-beam":
-    "작품이 바탕화면 아이콘으로 쌓이는 레트로 PC 콘셉트 픽셀아트 편집기",
-  "/yearly-receipt":
-    "올해 목표의 달성 현황을 금액으로 결산해 영수증으로 출력하는 도구",
-  "/visual-novel-studio":
-    "캐릭터·배경·대사를 컷마다 설정해 비주얼 노벨을 만드는 도구",
-  "/knit-muffler": "타자 연습에서 착안해 도안대로 코를 뜨는 뜨개질 게임",
+  "/knit-muffler": "한 코 한 코, 틀리지 말고 빠르게!",
+  "/visual-novel-studio": "쉽게 만드는 나만의 비주얼노벨",
+  "/stellar-forge": "핵융합 순서대로 원소를 합성하는 항성 시뮬레이션",
+  "/yearly-receipt": "올해 목표, 얼마나 달성했나요? 영수증을 출력하시겠습니까?",
+  "/nemo-nemo-beam": "픽셀아트의, 픽셀아트에 의한, 픽셀아트를 위한 에디터",
+  "/asset-simulator": "내 작고 귀여운 돈, 잘 모이고 있나?",
+  "/text-encoding": "'가'는 UTF-8로 EA B0 80",
+  "/color-picker": "색상 스포이트와 나만의 컬러팔레트 만들기",
+  "/monorism": "앞뒷면을 조합해 만드는 모자이크 아트",
+  "/stage-lighting": "간단 무대 조명 시뮬레이터",
+  "/char-counter": "간이 자소서 노트",
+  "/voyager": "보이저 1호의 1광일 돌파 기념 연대기",
 };
 
 /** 회사 밖·이전 프로젝트 */
