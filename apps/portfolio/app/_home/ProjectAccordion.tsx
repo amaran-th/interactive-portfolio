@@ -19,7 +19,7 @@ export default function ProjectAccordion({
   title: string;
   /** 제목 앞 칩 — 실무 성과의 핵심 성격 */
   tag?: string;
-  meta: string;
+  meta: React.ReactNode;
   thumb?: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -59,7 +59,7 @@ export default function ProjectAccordion({
             {tag ? <FocusChip label={tag} /> : null}
             <span className="font-semibold break-keep">{title}</span>
           </span>
-          <span className="mt-0.5 block truncate text-xs text-gray-500">
+          <span className="mt-0.5 block text-xs break-keep text-gray-500">
             {meta}
           </span>
         </span>

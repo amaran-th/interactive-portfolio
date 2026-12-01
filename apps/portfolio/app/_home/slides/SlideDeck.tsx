@@ -15,11 +15,14 @@ export default function SlideDeck({
   slides,
   labels,
   printHref,
+  focusOnMount,
 }: {
   slides: React.ReactNode[];
   labels: string[];
   /** 인쇄(PDF 저장)용 페이지 주소 — 있으면 전체 화면 버튼 옆에 아이콘 버튼을 둔다 */
   printHref?: string;
+  /** 처음 그려질 때 슬라이드에 포커스를 줘 바로 ← → 키로 넘기게 한다(아코디언을 펼친 직후) */
+  focusOnMount?: boolean;
 }) {
   const [i, setI] = useState(0);
   const [scale, setScale] = useState(1);
@@ -28,6 +31,12 @@ export default function SlideDeck({
   const stageRef = useRef<HTMLDivElement>(null);
   const n = slides.length;
   const go = (to: number) => setI(Math.max(0, Math.min(n - 1, to)));
+
+  // 아코디언은 펼칠 때 이 덱을 처음 그린다 — 포커스가 펼치기 버튼에 남아 방향키가 먹지 않던 문제.
+  // 스크롤은 아코디언이 맡으므로 포커스만 옮긴다.
+  useEffect(() => {
+    if (focusOnMount) rootRef.current?.focus({ preventScroll: true });
+  }, [focusOnMount]);
 
   // 무대(16:9 상자) 크기에 맞춰 배율 계산 — 전체 화면에서는 높이도 함께 본다
   useEffect(() => {

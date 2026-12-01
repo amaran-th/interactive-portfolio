@@ -12,6 +12,7 @@ export default function ProjectSlides({ p }: { p: Project }) {
     <div className="flex flex-col gap-4">
       <SlideDeck
         printHref={`/slides/${p.id}`}
+        focusOnMount
         labels={slides.map((s) => s.label)}
         slides={slides.map((s, k) => (
           <SlideFrame

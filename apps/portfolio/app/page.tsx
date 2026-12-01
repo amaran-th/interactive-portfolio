@@ -179,7 +179,20 @@ export default async function Home() {
                 key={p.id}
                 id={p.id}
                 title={p.title}
-                meta={`${p.kicker} · ${p.summary}`}
+                // 어디서·기간, 그 아래 맡은 역할(괄호 속 팀 구성은 슬라이드 표지에 있다). 소개는 슬라이드에 있어 뺀다
+                meta={
+                  <>
+                    {p.kicker}
+                    {p.role ? (
+                      <span className="mt-0.5 block">
+                        <span className="mr-1.5 font-medium text-gray-400">
+                          역할
+                        </span>
+                        {p.role.replace(/\s*\(.*\)$/, "")}
+                      </span>
+                    ) : null}
+                  </>
+                }
                 thumb={<Thumb p={p} />}
               >
                 <ProjectSlides p={p} />
