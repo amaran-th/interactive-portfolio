@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: process.env.SITE_URL || "https://amaranth-project.vercel.app",
+  siteUrl: process.env.SITE_URL || "https://lans-project.vercel.app",
   generateRobotsTxt: false,
   exclude: ["/robots.txt"],
 };

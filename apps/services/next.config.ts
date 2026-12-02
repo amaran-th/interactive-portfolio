@@ -1,14 +1,6 @@
 import type { NextConfig } from "next";
 
-const PORTFOLIO_ORIGINS = [
-  "https://amaranth-portfolio.vercel.app",
-  "http://localhost:3000",
-  ...(process.env.EXTRA_FRAME_ANCESTORS?.split(/\s+/).filter(Boolean) ?? []),
-];
-
-// 어느 사이트에서나 iframe으로 넣을 수 있는 서비스 — 공모전 출품작(네모네모빔)
-const EMBED_ANYWHERE = ["/nemo-nemo-beam"];
-
+// iframe 삽입 제한(frame-ancestors)을 두지 않는다 — 어느 사이트에서나 넣을 수 있다
 const nextConfig: NextConfig = {
   turbopack: {
     rules: {
@@ -26,26 +18,6 @@ const nextConfig: NextConfig = {
         destination: "/color-picker",
         permanent: true,
       },
-    ];
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          {
-            key: "Content-Security-Policy",
-            value: `frame-ancestors 'self' ${PORTFOLIO_ORIGINS.join(" ")}`,
-          },
-        ],
-      },
-      // 같은 헤더 키는 뒤 규칙이 앞 규칙을 덮는다
-      ...EMBED_ANYWHERE.map((source) => ({
-        source,
-        headers: [
-          { key: "Content-Security-Policy", value: "frame-ancestors *" },
-        ],
-      })),
     ];
   },
 };

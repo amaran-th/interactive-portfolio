@@ -89,7 +89,7 @@ const CREDITS: Credit[] = [
     },
   },
   { kicker: "CREDITS", title: "사진·자료", body: "NASA/JPL-Caltech · ESA · CSA · STScI · Johns Hopkins APL · 거리 NASA/JPL Horizons" },
-  { kicker: "MADE BY", title: "Amaranth", body: "사이트 제작" },
+  { kicker: "MADE BY", title: "Lans", body: "사이트 제작" },
 ];
 
 /** CREDITS와 같은 순서의 영어 문구(사진 설명 포함) */
@@ -138,7 +138,7 @@ const CREDITS_EN: { kicker: string; title: string; body: string; alt?: string }[
     alt: "The IMAP spacecraft on a work stand before launch",
   },
   { kicker: "CREDITS", title: "Photos & data", body: "NASA/JPL-Caltech · ESA · CSA · STScI · Johns Hopkins APL · Distances NASA/JPL Horizons" },
-  { kicker: "MADE BY", title: "Amaranth", body: "Site design and development" },
+  { kicker: "MADE BY", title: "Lans", body: "Site design and development" },
 ];
 
 /** 쌓이는 사진 자리: 넓은 화면(x,y)·좁은 화면(xm,ym)·기울기(°). 가운데 기록 카드를 피해 흩어 둔다 */

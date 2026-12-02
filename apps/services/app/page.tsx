@@ -10,7 +10,7 @@ import {
 } from "./_components/ToolSearch";
 
 export const metadata: Metadata = {
-  title: "Amaranth Site",
+  title: "Lans Site",
   description: "설치·가입 없이 브라우저에서 바로 여는 작은 도구 모음",
 };
 
@@ -30,7 +30,7 @@ export default function Home() {
         <header className="border-b-2 border-point bg-shade">
           <div className="mx-auto max-w-6xl px-5 pt-8 pb-8">
             <h1 className="text-xl font-extrabold tracking-tight break-keep text-point sm:text-2xl">
-              Amaranth Site
+              Lans Site
             </h1>
             <p className="mt-1.5 text-sm break-keep text-ink/80">
               브라우저에서 바로 쓰는 작은 도구 {HOME_TOOLS.length}개

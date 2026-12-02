@@ -115,7 +115,7 @@ export default function PrivacyPage() {
           시행일: 2026년 10월 4일
         </p>
         <p className="mt-6 leading-relaxed">
-          이 사이트(amaranth-project.vercel.app, 이하 &lsquo;사이트&rsquo;)는
+          이 사이트(lans-project.vercel.app, 이하 &lsquo;사이트&rsquo;)는
           브라우저에서 바로 쓰는 서비스를 제공합니다. 이 방침은 사이트가 어떤
           정보를 어디에 저장하고, 광고와 관련해 어떤 쿠키가 쓰이는지 설명합니다.
         </p>

@@ -15,7 +15,7 @@ const WORK_MODAL_THEME = "from-[#2a2c32] via-[#3a3d45] to-[#575b66]";
 
 const SERVICES_ORIGIN =
   process.env.NEXT_PUBLIC_SERVICES_ORIGIN ??
-  "https://amaranth-project.vercel.app";
+  "https://lans-project.vercel.app";
 
 interface WorkModalProps {
   works: WorkItem[];

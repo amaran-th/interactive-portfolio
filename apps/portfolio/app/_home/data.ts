@@ -14,7 +14,7 @@ export const PROFILE = {
   /** 이 포트폴리오 사이트 — PDF 포트폴리오 쪽 아래에 적는다 */
   site: "https://amaranth-portfolio.vercel.app",
   /** 토이 프로젝트 서비스 — PDF에 적는 공개 주소(로컬 환경 변수와 상관없이) */
-  services: "https://amaranth-project.vercel.app",
+  services: "https://lans-project.vercel.app",
   facts: [
     { label: "경력", value: "1년 7개월", note: "+ 인턴 6개월" },
     {

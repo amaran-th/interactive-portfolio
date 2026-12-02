@@ -7,7 +7,7 @@ export type Category = {
   id: CategoryId;
   label: string;
   description: string;
-  // 배지·칩 배경 — amaran-th.github.io 테마 팔레트의 sub 색을 빌려 쓴다.
+  // 배지·칩 배경 — 하늘색 테마 팔레트의 sub 색을 빌려 쓴다.
   badgeClass: string;
 };
 
