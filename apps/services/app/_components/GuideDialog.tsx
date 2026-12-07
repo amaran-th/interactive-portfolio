@@ -12,6 +12,7 @@ import { useEffect, useRef } from "react";
 const LABELS = {
   ko: { open: "사용 안내", title: (n: string) => `${n} 안내`, close: "안내 닫기" },
   en: { open: "Guide", title: (n: string) => `About ${n}`, close: "Close guide" },
+  ja: { open: "使い方", title: (n: string) => `${n}の使い方`, close: "閉じる" },
 };
 
 export default function GuideDialog({
@@ -20,7 +21,7 @@ export default function GuideDialog({
   children,
 }: {
   toolName: string;
-  lang?: "ko" | "en";
+  lang?: "ko" | "en" | "ja";
   children: React.ReactNode;
 }) {
   const l = LABELS[lang];

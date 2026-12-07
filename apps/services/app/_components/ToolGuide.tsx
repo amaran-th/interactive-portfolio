@@ -17,9 +17,10 @@ export type ToolGuideContent = {
 const LABELS = {
   ko: { guide: (n: string) => `${n} 안내`, steps: "사용 방법", notes: "알아 두면 좋은 점", faq: "자주 묻는 질문" },
   en: { guide: (n: string) => `About ${n}`, steps: "How to use", notes: "Good to know", faq: "FAQ" },
+  ja: { guide: (n: string) => `${n}について`, steps: "使い方", notes: "知っておくと便利なこと", faq: "よくある質問" },
 };
 
-export default function ToolGuide({ content, lang = "ko" }: { content: ToolGuideContent; lang?: "ko" | "en" }) {
+export default function ToolGuide({ content, lang = "ko" }: { content: ToolGuideContent; lang?: "ko" | "en" | "ja" }) {
   const { name, intro, steps, notes, faq } = content;
   const l = LABELS[lang];
 

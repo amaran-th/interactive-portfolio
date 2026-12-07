@@ -163,7 +163,7 @@ export default function WorkModal({
                   key={selected.id}
                   src={`${SERVICES_ORIGIN}${selected.embedPath}`}
                   title={selected.title}
-                  allow="clipboard-read; clipboard-write"
+                  allow="clipboard-read; clipboard-write; camera; microphone"
                   referrerPolicy="strict-origin-when-cross-origin"
                   className="h-full w-full border-0"
                 />

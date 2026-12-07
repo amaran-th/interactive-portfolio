@@ -5,6 +5,9 @@ import GuideDialog from "./GuideDialog";
 import ShellBackdrop from "./ShellBackdrop";
 import ToolGuide, { type ToolGuideContent } from "./ToolGuide";
 
+/** 좁은 화면의 언어 선택기 약칭 — 언어 코드 대신 익숙한 나라 표기 */
+const SHORT = { ko: "KR", en: "EN", ja: "JP" } as const;
+
 /**
  * 도구 페이지 공통 틀 — 상단 얇은 바(사이트 이동·사용 안내·개인정보처리방침)
  * 아래로 도구가 남은 화면을 꽉 채운다. 페이지 자체는 스크롤되지 않는다.
@@ -18,9 +21,9 @@ export default function ToolShell({
 }: {
   guide: ToolGuideContent;
   /** 안내 드로어 언어(상단 바의 사이트 이동·개인정보처리방침은 한국어 그대로) */
-  lang?: "ko" | "en";
-  /** 언어판이 여럿인 도구만: 언어별 주소. 주면 상단 바에 한국어/English 선택기를 띄운다 */
-  langPaths?: { ko: string; en: string };
+  lang?: "ko" | "en" | "ja";
+  /** 언어판이 여럿인 도구만: 언어별 주소. 주면 상단 바에 있는 언어만 골라 선택기를 띄운다 */
+  langPaths?: Partial<Record<"ko" | "en" | "ja", string>>;
   children: React.ReactNode;
 }) {
   return (
@@ -50,18 +53,19 @@ export default function ToolShell({
           {langPaths && (
             <span
               role="group"
-              aria-label={lang === "en" ? "Language" : "언어"}
+              aria-label={lang === "en" ? "Language" : lang === "ja" ? "言語" : "언어"}
               className="flex items-center rounded-full border border-white/20 p-0.5 text-xs font-bold"
             >
               {(
                 [
                   ["ko", "한국어"],
                   ["en", "English"],
+                  ["ja", "日本語"],
                 ] as const
-              ).map(([code, label]) => (
+              ).filter(([code]) => langPaths[code]).map(([code, label]) => (
                 <Link
                   key={code}
-                  href={langPaths[code]}
+                  href={langPaths[code]!}
                   hrefLang={code}
                   lang={code}
                   aria-label={label}
@@ -70,7 +74,7 @@ export default function ToolShell({
                     lang === code ? "bg-white text-neutral-900" : "text-neutral-400 hover:text-white"
                   }`}
                 >
-                  <span className="sm:hidden">{code.toUpperCase()}</span>
+                  <span className="sm:hidden">{SHORT[code]}</span>
                   <span className="hidden sm:inline">{label}</span>
                 </Link>
               ))}

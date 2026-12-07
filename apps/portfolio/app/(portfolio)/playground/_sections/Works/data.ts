@@ -210,4 +210,24 @@ export const works: WorkItem[] = [
     thumbnail: "/playground/voyager.png",
     path: "/voyager",
   },
+  {
+    id: 13,
+    title: "밤티 면접 시뮬레이션",
+    description: `면접장과 면접관, 질문을 직접 꾸며 놓고 혼자 모의 면접을 보는 서비스입니다. 실사 사진을 오려 붙인 마트 포장지 같은 촌스러운 디자인입니다.
+
+  🎬 프롤로그: 처음 들어오면 비주얼 노벨처럼 대사창으로 서비스를 소개합니다. 건너뛸 수 있습니다.
+
+  ⚙️ 사전 셋팅: 면접장 배경, 면접관의 성별·나잇대·표정과 이름·직함을 고르거나 사진을 직접 올립니다. 질문은 카테고리로 묶고 꼬리 질문을 달며, 순서대로·랜덤 진행과 질문 수를 정합니다. 목소리(TTS)와 카메라·마이크도 미리 확인합니다.
+
+  🚪 모의 면접실: 책상 위 명찰과 함께 면접관이 기다리고, 질문을 대사창에 띄우며 소리 내어 읽습니다. '시작하기'부터 내 모습을 녹화하고, 끝나면 소요 시간과 질문별 시작 시각, 영상 내려받기 버튼이 나옵니다.
+
+  특징:
+  - AI 없이 브라우저 기능(Web Speech API·MediaRecorder)만 씁니다.
+  - 카메라 화면과 녹화 영상은 서버로 보내지 않습니다.`,
+    period: "2026.12.07 - ",
+    platforms: [{ type: "pc" }, { type: "mobile" }],
+    embedPath: "/bamti-interview",
+    thumbnail: "/playground/bamti-interview.png",
+    path: "/bamti-interview",
+  },
 ];

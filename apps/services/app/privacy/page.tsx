@@ -85,6 +85,18 @@ const STORAGE_ITEMS: {
     keys: ["char-counter"],
     what: "입력한 글, 문항, 메모(내용·열림·위치), 글자 수 제한과 기준, 맞춤법 검사 설정",
   },
+  {
+    tool: "밤티 면접 시뮬레이션",
+    where: "localStorage",
+    keys: ["bamti-interview-settings", "bamti-interview-settings-ja", "bamti-interview-photos", "bamti-interview-prologue-seen"],
+    what: "면접장·면접관·목소리·질문·진행 설정(일본어판 설정은 -ja 키에 따로), 직접 올린 배경·면접관 사진(축소본), 프롤로그를 봤는지 여부. 카메라 화면과 녹화 영상은 저장하지 않습니다",
+  },
+  {
+    tool: "밤티 면접 시뮬레이션",
+    where: "Cache Storage",
+    keys: ["bamti-interview-tts-v1"],
+    what: "'고오급 목소리'를 받으면 저장하는 음성 합성 모델 파일(약 430MB). 사전 셋팅 '면접장·면접관' 탭의 '면접관의 성대'에서 지울 수 있습니다",
+  },
 ];
 
 function Section({
@@ -257,6 +269,22 @@ export default function PrivacyPage() {
               플레이어를 불러옵니다. 이때 브라우저가 SoundCloud 서버에 접속해 IP
               주소와 브라우저 정보가 전달되고, SoundCloud가 쿠키를 저장할 수
               있습니다. 펼치지 않으면 접속하지 않습니다.
+            </li>
+            <li>
+              브라우저 음성 합성: 밤티 면접 시뮬레이션은 질문을 브라우저에
+              들어 있는 음성 합성 기능(Web Speech API)으로 읽습니다. 목록에
+              &lsquo;(온라인)&rsquo;이 붙은 목소리를 고르면 브라우저가 읽을 문장을
+              브라우저 제조사(예: Google)의 음성 서버로 보낼 수 있습니다. 기기에
+              들어 있는 목소리는 밖으로 보내지 않습니다. 카메라·마이크 화면과
+              녹화 영상은 어디로도 보내지 않습니다.
+            </li>
+            <li>
+              Hugging Face(huggingface.co)·jsDelivr(cdn.jsdelivr.net): 밤티 면접
+              시뮬레이션에서 &lsquo;고오급 목소리&rsquo;를 받을 때만 음성 합성
+              모델 파일을 Hugging Face에서, 실행 엔진(ONNX Runtime Web)을
+              jsDelivr에서 내려받습니다. 이때 IP 주소 같은 일반 접속 정보가 각
+              서버에 전달됩니다. 읽을 문장은 기기 안에서만 처리하고 보내지
+              않습니다.
             </li>
             <li>
               Vercel: 사이트는 Vercel에서 호스팅합니다. 페이지를 전달하는

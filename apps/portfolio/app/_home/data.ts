@@ -2331,6 +2331,7 @@ export const DECK_PROJECTS = [
 
 /** PDF 포트폴리오 마지막 장에 보일 대표 토이 프로젝트(서비스 경로) — 적은 순서대로 */
 export const DECK_TOYS = [
+  "/bamti-interview",
   "/nemo-nemo-beam",
   "/voyager",
   "/knit-muffler",
@@ -2351,6 +2352,7 @@ export const TOY_SUMMARIES: Record<string, string> = {
   "/stage-lighting": "간단 무대 조명 시뮬레이터",
   "/char-counter": "간이 자소서 노트",
   "/voyager": "보이저 1호의 1광일 돌파 기념 연대기",
+  "/bamti-interview": "면접관도 질문도 내가 정하는 셀프 모의 면접",
 };
 
 /** 회사 밖·이전 프로젝트 */

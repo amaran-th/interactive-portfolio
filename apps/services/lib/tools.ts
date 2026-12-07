@@ -155,6 +155,14 @@ export const TOOLS: Tool[] = [
     thumb: "/playground/char-counter.png",
   },
   {
+    slug: "bamti-interview",
+    category: "productivity",
+    title: "밤티 면접 시뮬레이션",
+    desc: "면접관도 질문도 내가 정하는 셀프 모의 면접",
+    tags: ["모의 면접", "면접 연습", "녹화", "취업", "면접 질문", "TTS"],
+    thumb: "/playground/bamti-interview.png",
+  },
+  {
     slug: "voyager",
     category: "science",
     title: "49년만에 도달한 1일",
