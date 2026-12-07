@@ -39,3 +39,8 @@
 - `apps/services/public/bamti-interview/tts-worker.js` — 언어 태그
 - `apps/services/app/bamti-interview/ja/page.tsx` — 일본어판 라우트
 - `apps/services/app/_components/ToolShell.tsx` — 언어 선택기
+
+## 소개 문구
+
+- 한 줄 소개는 '가성비 모의 면접 시뮬레이션'이다. 서비스 부제(`apps/services/lib/tools.ts`)와 포트폴리오 `TOY_SUMMARIES`(토이 카드·PDF 마지막 장)를 같은 문구로 둔다.
+- 플레이그라운드 설명은 브라우저 음성, 기기 안에서 도는 고오급 목소리, 서버로 보내지 않는 녹화, 일본어판을 적는다.

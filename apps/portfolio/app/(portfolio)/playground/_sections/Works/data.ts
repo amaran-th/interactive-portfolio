@@ -222,8 +222,9 @@ export const works: WorkItem[] = [
   🚪 모의 면접실: 책상 위 명찰과 함께 면접관이 기다리고, 질문을 대사창에 띄우며 소리 내어 읽습니다. '시작하기'부터 내 모습을 녹화하고, 끝나면 소요 시간과 질문별 시작 시각, 영상 내려받기 버튼이 나옵니다.
 
   특징:
-  - AI 없이 브라우저 기능(Web Speech API·MediaRecorder)만 씁니다.
-  - 카메라 화면과 녹화 영상은 서버로 보내지 않습니다.`,
+  - 질문은 브라우저 음성(Web Speech API)으로 읽고, '고오급 목소리'를 받으면 음성 합성 모델(Supertonic 3)을 기기 안에서 돌려 더 자연스럽게 읽습니다.
+  - 녹화는 브라우저의 MediaRecorder로 하고, 카메라 화면과 녹화 영상은 서버로 보내지 않습니다.
+  - 일본어판(/bamti-interview/ja)도 있습니다.`,
     period: "2026.12.07 - ",
     platforms: [{ type: "pc" }, { type: "mobile" }],
     embedPath: "/bamti-interview",
