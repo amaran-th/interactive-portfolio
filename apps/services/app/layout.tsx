@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lans-project.vercel.app"),
   title: {
     template: "%s",
     default: "브라우저에서 바로 쓰는 작은 서비스 모음",

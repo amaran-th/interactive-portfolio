@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     icon: "/playground/stellar-forge.svg",
   },
 
+  alternates: { canonical: "/stellar-forge" },
   openGraph: {
     title: `별들은 굉장한 빛메이커이다`,
     description: "핵융합 순서대로 원소를 합성하는 항성 시뮬레이션",

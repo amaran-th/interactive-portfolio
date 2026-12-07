@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     icon: "/playground/yearly-receipt.svg",
   },
 
+  alternates: { canonical: "/yearly-receipt" },
   openGraph: {
     title: `올해의 영수증 만들기`,
     description: "올해 목표, 얼마나 달성했나요? 영수증을 출력하시겠습니까?",

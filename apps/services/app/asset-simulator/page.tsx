@@ -6,6 +6,7 @@ import AssetSimulator from "@/components/works/6_AssetSimulator/AssetSimulator";
 export const metadata: Metadata = {
   title: "자산 시뮬레이터",
   description: "내 작고 귀여운 돈, 잘 모이고 있나?",
+  alternates: { canonical: "/asset-simulator" },
   openGraph: {
     title: "자산 시뮬레이터",
     description: "내 작고 귀여운 돈, 잘 모이고 있나?",

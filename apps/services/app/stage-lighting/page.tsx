@@ -9,6 +9,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "조명 연습실",
   description: DESCRIPTION,
+  alternates: { canonical: "/stage-lighting" },
   openGraph: { title: "조명 연습실", description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: "조명 연습실", description: DESCRIPTION },
 };

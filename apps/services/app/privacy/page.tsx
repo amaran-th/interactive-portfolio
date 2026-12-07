@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "개인정보처리방침",
   description:
     "이 사이트가 브라우저에 저장하는 정보, 광고 쿠키, 쿠키 관리 방법을 안내합니다.",
+  alternates: { canonical: "/privacy" },
 };
 
 // 사이트 코드가 브라우저에 직접 저장하는 항목 — 코드의 저장 키와 1:1로 맞춘다.

@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${category.label} 도구`,
     description: category.description,
+    alternates: { canonical: `/category/${id}` },
   };
 }
 

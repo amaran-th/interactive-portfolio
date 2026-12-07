@@ -12,6 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Lans Site",
   description: "설치·가입 없이 브라우저에서 바로 여는 작은 도구 모음",
+  alternates: { canonical: "/" },
 };
 
 // 카테고리마다 한 줄: 왼쪽 제목 칸 + 오른쪽 도구 목록,

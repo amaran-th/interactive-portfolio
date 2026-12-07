@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     icon: "/playground/visual-novel-studio.svg",
   },
 
+  alternates: { canonical: "/visual-novel-studio" },
   openGraph: {
     title: `비주얼 노벨 스튜디오`,
     description: "내가 그린 캐릭터가 말을 하기 시작했다",

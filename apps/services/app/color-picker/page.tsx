@@ -9,6 +9,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "색상 추출기",
   description: DESCRIPTION,
+  alternates: { canonical: "/color-picker" },
   openGraph: { title: "색상 추출기", description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: "색상 추출기", description: DESCRIPTION },
 };

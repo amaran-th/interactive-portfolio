@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     icon: "/playground/nemo-beam.svg",
   },
 
+  alternates: { canonical: "/nemo-nemo-beam" },
   openGraph: {
     title: `네모네모빔`,
     description: "픽셀아트의, 픽셀아트에 의한, 픽셀아트를 위한 에디터",

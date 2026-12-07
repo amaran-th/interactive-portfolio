@@ -9,6 +9,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "모노리즘",
   description: DESCRIPTION,
+  alternates: { canonical: "/monorism" },
   openGraph: { title: "모노리즘", description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: "모노리즘", description: DESCRIPTION },
 };

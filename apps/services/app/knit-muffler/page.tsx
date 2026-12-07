@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     icon: "/playground/knit-muffler.svg",
   },
 
+  alternates: { canonical: "/knit-muffler" },
   openGraph: {
     title: "뜨개뜨개",
     description: "한 코 한 코, 틀리지 말고 빠르게!",

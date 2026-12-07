@@ -9,6 +9,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "문자 인코딩 변환기",
   description: DESCRIPTION,
+  alternates: { canonical: "/text-encoding" },
   openGraph: { title: "문자 인코딩 변환기", description: DESCRIPTION },
   twitter: { card: "summary_large_image", title: "문자 인코딩 변환기", description: DESCRIPTION },
 };

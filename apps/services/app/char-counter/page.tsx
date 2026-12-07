@@ -10,6 +10,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/char-counter" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
