@@ -224,7 +224,8 @@ export const works: WorkItem[] = [
   특징:
   - 질문은 브라우저 음성(Web Speech API)으로 읽고, '고오급 목소리'를 받으면 음성 합성 모델(Supertonic 3)을 기기 안에서 돌려 더 자연스럽게 읽습니다.
   - 녹화는 브라우저의 MediaRecorder로 하고, 카메라 화면과 녹화 영상은 서버로 보내지 않습니다.
-  - 일본어판(/bamti-interview/ja)도 있습니다.`,
+  - 일본어판(/bamti-interview/ja)도 있습니다.
+  - 면접관·배경·손 이미지는 모두 AI로 생성되었으며, 실존 인물·장소와 무관합니다.`,
     period: "2026.12.07 - ",
     platforms: [{ type: "pc" }, { type: "mobile" }],
     embedPath: "/bamti-interview",

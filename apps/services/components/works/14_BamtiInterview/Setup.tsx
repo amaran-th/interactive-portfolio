@@ -523,7 +523,7 @@ function RoomPanel({ settings, setSettings, photos, setPhotos, photosPersisted }
       )}
       <p className="mt-1.5 text-xs text-black/55">
         {error ??
-          `${tr("직접 올린 사진은 긴 변을 1600px로 줄여 이 브라우저에 저장해요.", "アップロードした写真は長辺を1600pxに縮小してこのブラウザに保存します。")}${
+          `${tr("※ 기본 배경 이미지는 AI로 생성되었으며, 실존 장소와 무관합니다. ", "※標準の背景画像はAIで生成したものであり、実在の場所とは関係ありません。")}${tr("직접 올린 사진은 긴 변을 1600px로 줄여 이 브라우저에 저장해요.", "アップロードした写真は長辺を1600pxに縮小してこのブラウザに保存します。")}${
             !photosPersisted && photos.room ? tr(" 저장 공간이 모자라 이번 방문에만 쓰여요.", " 保存容量が足りないため、今回の訪問でのみ使われます。") : ""
           }`}
       </p>
@@ -650,6 +650,7 @@ function FacePicker({
 
   return (
     <div className="flex flex-col gap-3">
+      <p className="text-xs text-black/55">{tr("※ 면접관 이미지는 AI로 생성된 가상 인물이며, 실존 인물과 무관합니다.", "※面接官の画像はAIで生成した架空の人物であり、実在の人物とは関係ありません。")}</p>
       {AGES.map((age) => (
         <div key={age.id}>
           <p className="mb-1 text-xs font-bold text-black/50">{optionLabel(age, getLang())}</p>

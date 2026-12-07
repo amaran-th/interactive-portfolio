@@ -31,7 +31,7 @@ export default function MainMenu({
       }}
     >
       <div
-        className="relative flex min-h-[min(780px,100%)] w-full max-w-[540px] shrink-0 flex-col overflow-hidden rounded-[28px] border-[3px] border-[#d8c200] shadow-[6px_10px_0_rgba(0,0,0,0.18)]"
+        className="relative flex min-h-[min(780px,calc(100%-64px))] w-full max-w-[540px] shrink-0 flex-col overflow-hidden rounded-[28px] border-[3px] border-[#d8c200] shadow-[6px_10px_0_rgba(0,0,0,0.18)]"
         style={{ background: C.cream }}
       >
         {/* 걸이 구멍이 있는 윗단 */}
@@ -137,13 +137,17 @@ export default function MainMenu({
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={onPrologue}
-        className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#555] underline underline-offset-2 hover:text-black"
-      >
-        <IconReplay className="h-3.5 w-3.5" /> {tr("프롤로그 다시 보기", "プロローグをもう一度見る")}
-      </button>
+      <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-0.5">
+        <button
+          type="button"
+          onClick={onPrologue}
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#555] underline underline-offset-2 hover:text-black"
+        >
+          <IconReplay className="h-3.5 w-3.5" /> {tr("프롤로그 다시 보기", "プロローグをもう一度見る")}
+        </button>
+        {/* 인물·장소 사진은 실제가 아님을 밝힌다 — 자세한 내용은 사용 안내 */}
+        <p className="text-center text-[11px] leading-snug text-[#666] break-keep">{tr("※ 본 서비스의 인물·장소 이미지는 AI로 생성되었으며, 실존 인물·장소와 무관합니다.", "※本サービスの人物・場所の画像はAIで生成したものであり、実在の人物・場所とは関係ありません。")}</p>
+      </div>
     </div>
   );
 }
