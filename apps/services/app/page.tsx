@@ -54,14 +54,13 @@ export default function Home() {
                     className={ROW}
                   >
                     <h2 id={`category-${c.id}`} className="mb-4 sm:mb-0">
-                      {/* 카테고리 색 스티커를 살짝 기울여 붙인다 */}
                       <Link
                         href={`/category/${c.id}`}
-                        className={`inline-flex items-center gap-1.5 rounded-full border-2 border-point py-0.5 pr-1 pl-3 text-sm font-bold text-point ${c.badgeClass}`}
+                        className="inline-flex items-baseline gap-1.5 text-base font-extrabold text-point hover:underline hover:underline-offset-4"
                       >
                         {c.label}
-                        <span className="rounded-full bg-white px-1.5 text-[11px] tabular-nums">
-                          {homeToolsIn(c.id).length}
+                        <span className="text-xs font-bold tabular-nums text-main">
+                          ({homeToolsIn(c.id).length})
                         </span>
                       </Link>
                     </h2>
