@@ -14,3 +14,6 @@
 - `apps/services/lib/tools.ts` — 검색 태그
 - `apps/services/app/page.tsx` — 카테고리 라벨
 - `apps/services/app/_components/ToolCard.tsx` — `STICKER`
+
+## 밤티 면접 썸네일
+- 말풍선('긴장 완화!' 별, '무료!' 타원)을 약 1.3~1.4배로 키웠다. 썸네일은 원본 소스 없는 PNG라 같은 자리에 큰 말풍선을 다시 그려 덮었다(글꼴 Pretendard Black). 서비스·포트폴리오 `public/playground/bamti-interview.png` 두 곳에 같은 파일을 둔다.
