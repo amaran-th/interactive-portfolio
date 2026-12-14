@@ -81,6 +81,12 @@ export default function ToolShell({
             </span>
           )}
           <Link
+            href="/about"
+            className="hidden text-xs font-medium text-neutral-400 transition-colors hover:text-white sm:inline"
+          >
+            사이트 소개
+          </Link>
+          <Link
             href="/privacy"
             className="hidden text-xs font-medium text-neutral-400 transition-colors hover:text-white sm:inline"
           >

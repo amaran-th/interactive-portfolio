@@ -84,7 +84,10 @@ export default function GuideDialog({
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {children}
-            <div className="border-t border-sub px-6 py-4 sm:hidden">
+            <div className="flex gap-4 border-t border-sub px-6 py-4 sm:hidden">
+              <Link href="/about" className="text-sm font-medium text-point underline underline-offset-4">
+                사이트 소개
+              </Link>
               <Link href="/privacy" className="text-sm font-medium text-point underline underline-offset-4">
                 개인정보처리방침
               </Link>

@@ -25,6 +25,14 @@ export default function SiteFooter({ children }: { children?: ReactNode }) {
             </li>
             <li>
               <Link
+                href="/about"
+                className="font-medium text-white/80 transition-colors hover:text-white"
+              >
+                사이트 소개
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/privacy"
                 className="font-medium text-white/80 transition-colors hover:text-white"
               >
