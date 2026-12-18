@@ -23,7 +23,11 @@ export const PROFILE = {
       note: "학점 4.11 / 4.5",
     },
     { label: "교육", value: "우아한테크코스 5기", note: "백엔드 과정 수료" },
-    { label: "자격증/어학", value: "SQLD", note: "2024.04" },
+    {
+      label: "자격증/어학",
+      value: "정보처리기사 · SQLD",
+      note: "2026.12 · 2024.04",
+    },
   ],
 };
 
@@ -234,11 +238,10 @@ export const TIMELINE: TimelineItem[] = [
     kind: "edu",
   },
   {
-    date: "2026.10",
-    title: "정보처리기사 실기 응시",
+    date: "2026.12",
+    title: "정보처리기사 취득",
     org: "한국산업인력공단",
     kind: "cert",
-    note: "2026.12 합격 발표 예정",
   },
 ];
 
