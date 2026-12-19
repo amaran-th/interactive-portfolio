@@ -10,6 +10,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@next/third-parties": "^16.1.6",
+    "@vercel/analytics": "^2.0.1",
     "galmuri": "^2.40.3",
     "gifenc": "^1.0.3",
     "html-to-image": "^1.11.13",

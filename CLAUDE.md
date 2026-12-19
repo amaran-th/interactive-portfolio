@@ -22,7 +22,7 @@ No test suite is configured; pure modules have node:test files: `node --test app
 **Monorepo layout:** npm workspaces, two independent Next.js apps under `apps/`, each deployed as its own Vercel project.
 
 - `apps/portfolio/` → `amaranth-portfolio.vercel.app` — landing, engineering note, interaction lab, playground, experiments. **Not indexed** (`app/robots.ts` disallows `/`, root + `(portfolio)` layout metadata set `robots: { index: false }`). No AdSense, no Search Console verification.
-- `apps/services/` → `lans-project.vercel.app` — the 6 standalone services, each at its own route. **Indexed** (`app/robots.ts` normal, `next-sitemap` postbuild). `app/layout.tsx` carries the AdSense script + Google verification token.
+- `apps/services/` → `lans-project.vercel.app` — the 6 standalone services, each at its own route. **Indexed** (`app/robots.ts` normal, `next-sitemap` postbuild). `app/layout.tsx` carries the AdSense script + Google verification token + 방문 통계(Vercel Web Analytics `<Analytics />` 항상, GA4 `<GoogleAnalytics>`는 `NEXT_PUBLIC_GA_ID`가 있을 때만).
 
 The two apps share no code. Portfolio Work demos are shown by iframe-embedding the services app (see below), so the Work components live only in `apps/services/`.
 

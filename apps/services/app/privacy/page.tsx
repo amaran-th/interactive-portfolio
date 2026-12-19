@@ -5,7 +5,7 @@ import SiteFooter from "../_components/SiteFooter";
 export const metadata: Metadata = {
   title: "개인정보처리방침",
   description:
-    "이 사이트가 브라우저에 저장하는 정보, 광고 쿠키, 쿠키 관리 방법을 안내합니다.",
+    "이 사이트가 브라우저에 저장하는 정보, 광고·방문 통계 쿠키, 쿠키 관리 방법을 안내합니다.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
           개인정보처리방침
         </h1>
         <p className="mt-3 text-sm font-medium text-main">
-          시행일: 2026년 10월 4일
+          시행일: 2026년 12월 19일
         </p>
         <p className="mt-6 leading-relaxed">
           이 사이트(lans-project.vercel.app, 이하 &lsquo;사이트&rsquo;)는
@@ -240,7 +240,47 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="5. 쿠키 관리 방법">
+        <Section title="5. 방문 통계 (Google Analytics·Vercel Web Analytics)">
+          <p>
+            사이트를 어떤 페이지에서 얼마나 쓰는지 파악하려고 두 가지 방문 통계
+            도구를 씁니다. 이름·이메일처럼 사용자를 직접 알아볼 수 있는 정보는
+            보내지 않습니다.
+          </p>
+          <ul className="flex list-disc flex-col gap-2 pl-5">
+            <li>
+              Google Analytics(www.googletagmanager.com·google-analytics.com):
+              방문한 페이지 주소, 들어온 경로(이전 페이지·검색), 기기·브라우저
+              종류, 대략적인 지역, 머문 시간을 Google에 보냅니다. 같은 방문자를
+              구분하려고 브라우저에 쿠키(_ga, _ga_로 시작하는 이름)를 저장합니다.
+              처리 방식은{" "}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Google 파트너 사이트 데이터 사용 안내
+              </a>
+              를 따르고,{" "}
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Google 애널리틱스 차단 브라우저 부가기능
+              </a>
+              으로 수집을 막을 수 있습니다.
+            </li>
+            <li>
+              Vercel Web Analytics: 방문한 페이지 주소, 들어온 경로, 기기·브라우저
+              종류, 국가를 Vercel에 보냅니다. 쿠키를 쓰지 않으며, 방문자 구분값은
+              하루가 지나면 버려집니다.
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="6. 쿠키 관리 방법">
           <p>
             대부분의 브라우저는 설정에서 쿠키를 차단하거나 삭제하는 기능을
             제공합니다. Chrome은 &lsquo;설정 → 개인정보 보호 및 보안 → 서드 파티
@@ -251,7 +291,7 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="6. 외부 서비스로 전송되는 정보">
+        <Section title="7. 외부 서비스로 전송되는 정보">
           <ul className="flex list-disc flex-col gap-2 pl-5">
             <li>
               Google AdSense(pagead2.googlesyndication.com): 광고 스크립트와
@@ -301,20 +341,16 @@ export default function PrivacyPage() {
               을 따릅니다.
             </li>
           </ul>
-          <p>
-            사이트는 별도의 방문자 분석 도구(Google Analytics 등)를 사용하지
-            않습니다.
-          </p>
         </Section>
 
-        <Section title="7. 방침의 변경">
+        <Section title="8. 방침의 변경">
           <p>
             이 방침의 내용이 바뀌면 이 페이지에 변경 내용과 새 시행일을
             게시합니다.
           </p>
         </Section>
 
-        <Section title="8. 문의처">
+        <Section title="9. 문의처">
           <p>개인정보 처리와 관련한 문의는 아래 이메일로 보내 주세요.</p>
           <p>
             이메일:{" "}

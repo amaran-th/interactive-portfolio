@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 // 업데이트 기록 — 최신순. 도구를 추가하거나 큰 기능을 바꾸면 맨 위에 적는다.
 const UPDATES: { date: string; slug?: string; text: string }[] = [
+  { date: "2026.12", text: "방문 통계(Google Analytics·Vercel Web Analytics) 도입, 개인정보처리방침 갱신" },
   { date: "2026.12", slug: "bamti-interview", text: "밤티 면접 시뮬레이션 추가 — 사전 셋팅·모의 면접실·녹화, 일본어판" },
   { date: "2026.12", text: "도구 페이지마다 표준 주소(canonical) 지정" },
   { date: "2026.11", slug: "voyager", text: "49년만에 도달한 1일 추가 — 보이저 1호 1광일 연대기, 영어판" },

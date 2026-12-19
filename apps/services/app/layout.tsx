@@ -3,6 +3,11 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import AdSenseLoader from "./_components/AdSenseLoader";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
+
+// GA4 측정 ID(G-XXXX). 비어 있으면 GA 스크립트를 넣지 않는다.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const pretendard = localFont({
   src: "../../../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
@@ -41,7 +46,9 @@ export default function RootLayout({
       <body className="antialiased bg-shade text-ink">
         <AdSenseLoader />
         {children}
+        <Analytics />
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
