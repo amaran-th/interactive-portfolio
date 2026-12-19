@@ -43,8 +43,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// 블로그 글·GitHub 프로필·잔디를 1시간마다 다시 가져온다
-export const revalidate = 3600;
+// 블로그 글·GitHub 프로필·잔디를 하루에 한 번 다시 가져온다.
+// 페이지가 커서(HTML·RSC 합쳐 약 3MB) 한 번 갱신할 때 ISR write가 많이 든다 — Vercel Hobby 한도 때문에 1시간에서 늘렸다.
+export const revalidate = 86400;
 
 export default async function Home() {
   const [posts, profile, contributions] = await Promise.all([

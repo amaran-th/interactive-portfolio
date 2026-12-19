@@ -1,6 +1,6 @@
 import { PROFILE } from "./data";
 
-const REVALIDATE = 3600; // 1시간
+const REVALIDATE = 86400; // 하루 — page.tsx의 revalidate와 맞춘다
 
 export type BlogPost = {
   title: string;
@@ -63,7 +63,7 @@ export type GithubProfile = {
   followers: number;
 };
 
-/** GitHub 공개 프로필(비인증 API, 시간당 60회) — ISR로 1시간에 한 번만 부른다. 실패하면 null. */
+/** GitHub 공개 프로필(비인증 API, 시간당 60회) — ISR로 하루에 한 번만 부른다. 실패하면 null. */
 export async function getGithubProfile(): Promise<GithubProfile | null> {
   try {
     const res = await fetch(
