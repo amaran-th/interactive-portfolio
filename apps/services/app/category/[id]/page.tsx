@@ -22,7 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${category.label} 도구`,
     description: category.description,
-    alternates: { canonical: `/category/${id}` },
+    // 카드 목록뿐인 얇은 페이지라 검색 색인에서 뺀다(AdSense '가치가 별로 없는 콘텐츠' 대응).
+    // 링크는 따라가게 두고, 광고 크롤러는 noindex와 무관하게 페이지를 읽는다.
+    robots: { index: false, follow: true },
   };
 }
 
